@@ -1,0 +1,65 @@
+name: Grabar GIF y video del mapa
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grabar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        include:
+          - nombre: horizontal
+            ancho: 1280
+            alto: 720
+            gif: 960
+          - nombre: cuadrado
+            ancho: 1080
+            alto: 1080
+            gif: 720
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar Playwright y ffmpeg
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+      - name: Grabar
+        run: |
+          python3 -m http.server 8000 --directory docs >/dev/null 2>&1 &
+          sleep 2
+          node herramientas/grabar.js http://localhost:8000/ cuadros ${{ matrix.ancho }} ${{ matrix.alto }} 20
+      - name: Codificar
+        run: |
+          mkdir -p salida
+          bash herramientas/codificar.sh cuadros salida/mapa-${{ matrix.nombre }} 20 ${{ matrix.gif }}
+          cp cuadros/c0230.jpg salida/mapa-${{ matrix.nombre }}-cuadro.jpg || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.nombre }}
+          path: salida/
+
+  publicar:
+    needs: grabar
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: media
+          merge-multiple: true
+      - name: Subir a la rama videos
+        run: |
+          cd media
+          git init -q -b videos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "GIF y video del mapa ($(date -u +%F))"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" videos

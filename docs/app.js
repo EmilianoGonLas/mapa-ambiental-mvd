@@ -476,6 +476,7 @@ async function iniciar() {
     container: 'map', style: estilo, ...INICIO, maxPitch: 75, antialias: true,
     attributionControl: { compact: true, customAttribution: 'Datos: Intendencia de Montevideo' },
   });
+  window.mapaMVD = mapa;   // acceso desde la consola y para grabar los videos
   mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showCompass: true }), 'bottom-left');
 
   const nombres = ['municipios', 'playas', 'pm25', 'ozono', 'lluvia', 'limnigrafos', 'contenedores'];
