@@ -541,6 +541,7 @@ async function irAFecha(dia) {
   if (!dia || !indiceHist) return;
   dia = dia < indiceHist.desde ? indiceHist.desde : dia > fechaHoy ? fechaHoy : dia;
   const input = $('#f-input'); input.value = dia;
+  $('#f-texto').textContent = fechaLarga(dia);
   $('#f-sig').disabled = dia >= fechaHoy; $('#f-ant').disabled = dia <= indiceHist.desde;
   $('#f-hoy').hidden = dia === fechaHoy;
   if (popup) popup.remove();
@@ -567,6 +568,7 @@ async function armarFecha(meta) {
   fechaHoy = (meta.actualizado || isoDia(new Date())).slice(0, 10);
   const input = $('#f-input');
   input.min = indiceHist.desde; input.max = fechaHoy; input.value = fechaHoy;
+  $('#f-texto').textContent = fechaLarga(fechaHoy);
   $('#fecha').hidden = false;
   input.addEventListener('change', () => irAFecha(input.value));
   $('#f-ant').addEventListener('click', () => irAFecha(sumarDias(input.value, -1)));

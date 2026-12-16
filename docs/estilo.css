@@ -211,3 +211,10 @@ body.pasado .capa-error { display: none; }
 }
 .capa.vacia .capa-tit, .capa.vacia .capa-ico { opacity: .45; }
 .capa.vacia .capa-tit small::after { content: " · sin datos ese día"; }
+/* la fecha se muestra siempre como día/mes/año, sea cual sea el idioma del navegador */
+.f-caja { position: relative; display: inline-flex; align-items: center; }
+#f-texto { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); pointer-events: none;
+  font: 600 13px Inter, sans-serif; color: var(--texto); font-variant-numeric: tabular-nums; }
+#f-input { color: transparent; }
+#f-input:focus { color: var(--texto); }
+.f-caja:focus-within #f-texto { opacity: 0; }
