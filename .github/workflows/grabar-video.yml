@@ -2,6 +2,10 @@ name: Grabar GIF y video del mapa
 
 on:
   workflow_dispatch:
+    inputs:
+      formatos:
+        description: 'formatos, como lista JSON'
+        default: '["horizontal", "cuadrado"]'
 
 permissions:
   contents: write
@@ -13,8 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        formato: [horizontal, cuadrado]
-        escena: [vuelo, playas, fecha, ciudad]
+        formato: ${{ fromJSON(inputs.formatos) }}
+        escena: [vuelo, playas, fecha, contenedores]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

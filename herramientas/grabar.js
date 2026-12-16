@@ -1,6 +1,6 @@
 // Graba el mapa cuadro a cuadro (reloj controlado) para hacer los GIF y el video.
 // Uso: node herramientas/grabar.js <url> <carpeta_salida> <ancho> <alto> [fps] [escena]
-// Con escena (vuelo, playas, fecha, ciudad), solo guarda los cuadros de esa escena:
+// Con escena (vuelo, playas, fecha, contenedores), solo guarda los cuadros de esa escena:
 // las anteriores se recorren sin sacar fotos. Así cada escena puede grabarse en paralelo.
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -123,17 +123,44 @@ const MAPLIBRE_LOCAL = process.env.MAPLIBRE_LOCAL; // solo para pruebas sin acce
     await grabar(4.4);
   }
 
-  marca('ciudad');                                  // D: vuelo a la ciudad con edificios en 3D
+  marca('contenedores');                            // D: de cerca, cada contenedor con sus días sin levantar
   if (!termino) {
-    await pag.evaluate(() => {
+    const centro = await pag.evaluate(async () => {
       document.querySelector('#f-hoy')?.click();
-      window.mapaMVD.flyTo({ center: [-56.1925, -34.9055], zoom: 14.7, pitch: 64, bearing: 35, duration: 4000, essential: true });
+      const m = window.mapaMVD;
+      // sin edificios 3D: con ellos la grabación es demasiado pesada para la máquina de GitHub
+      m.getStyle().layers.filter(l => l.type === 'fill-extrusion' && l.id !== 'lluvia-col')
+        .forEach(l => m.setLayoutProperty(l.id, 'visibility', 'none'));
+      // la zona con más contenedores demorados (celdas de ~1 km)
+      const f = (await fetch('data/contenedores.geojson').then(r => r.json()).catch(() => ({ features: [] }))).features;
+      const celdas = {};
+      for (const x of f) {
+        if (x.properties.dias < 4) continue;
+        const [lon, lat] = x.geometry.coordinates, k = `${Math.round(lon * 100)}|${Math.round(lat * 100)}`;
+        (celdas[k] ??= []).push([lon, lat]);
+      }
+      const mejor = Object.values(celdas).sort((a, b) => b.length - a.length)[0];
+      const c = mejor ? [mejor.reduce((s, p) => s + p[0], 0) / mejor.length, mejor.reduce((s, p) => s + p[1], 0) / mejor.length] : [-56.165, -34.875];
+      document.querySelectorAll('.capa').forEach(el => el.classList.toggle('abierta', el.id === 'capa-contenedores'));
+      m.flyTo({ center: c, zoom: 16, pitch: 50, bearing: -10, duration: 4500, essential: true });
+      return c;
     });
-    await grabar(4.3);
-    await pag.evaluate(() => window.mapaMVD.easeTo({ bearing: 75, duration: 3000, easing: t => t, essential: true }));
-    await grabar(3);
-    await pag.evaluate(() => document.querySelector('#btn-centro').click());
-    await grabar(2.6);
+    console.log('zona de contenedores:', centro);
+    await grabar(4.8);
+    // ventana de un contenedor muy demorado cerca del centro
+    const pt = await pag.evaluate(() => {
+      const m = window.mapaMVD, w = m.getCanvas().clientWidth, h = m.getCanvas().clientHeight;
+      const f = m.queryRenderedFeatures([[w * 0.12, h * 0.55], [w * 0.55, h * 0.85]], { layers: ['cont-pts'] });
+      const x = f.sort((a, b) => b.properties.dias - a.properties.dias)[0];
+      return x ? m.project(x.geometry.coordinates) : null;
+    });
+    if (pt) await pag.mouse.click(pt.x, pt.y);
+    await grabar(2.4);
+    await pag.evaluate(() => {
+      document.querySelector('.maplibregl-popup-close-button')?.click();
+      window.mapaMVD.easeTo({ bearing: 25, duration: 3500, easing: t => t, essential: true });
+    });
+    await grabar(3.5);
   }
   marca('fin');
   console.log('cuadros:', n);
