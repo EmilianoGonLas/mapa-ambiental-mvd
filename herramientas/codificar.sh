@@ -13,7 +13,7 @@ ffmpeg -loglevel error -y -framerate "$FPS" -i "$DIR/c%04d.jpg" -c:v libx264 -pr
 paste <(awk '{print $1, $2}' "$DIR/escenas.txt") <(awk 'NR>1{print $2}' "$DIR/escenas.txt") | while read -r e a b; do
   [ -z "${b:-}" ] && continue
   case "$e" in vuelo|fecha|ciudad) ;; *) continue ;; esac
-  ffmpeg -loglevel error -y -framerate "$FPS" -start_number "$a" -i "$DIR/c%04d.jpg" -frames:v "$((b - a))" \
+  ffmpeg -nostdin -loglevel error -y -framerate "$FPS" -start_number "$a" -i "$DIR/c%04d.jpg" -frames:v "$((b - a))" \
     -vf "fps=12,scale=${ANCHO}:-1:flags=lanczos,split[x][y];[x]palettegen=max_colors=192:stats_mode=diff[p];[y][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
     -loop 0 "${OUT}-${e}.gif"
 done

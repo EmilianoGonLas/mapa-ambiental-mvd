@@ -13,7 +13,7 @@ const MAPLIBRE_LOCAL = process.env.MAPLIBRE_LOCAL; // solo para pruebas sin acce
 (async () => {
   fs.mkdirSync(SALIDA, { recursive: true });
   const nav = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
-  const pag = await nav.newPage({ viewport: { width: +ANCHO, height: +ALTO }, deviceScaleFactor: 1 });
+  const pag = await nav.newPage({ viewport: { width: +ANCHO, height: +ALTO }, deviceScaleFactor: 1, locale: 'es-UY', timezoneId: 'America/Montevideo' });
   pag.on('pageerror', e => console.log('[error de página]', e.message));
   if (process.env.SIN_TESELAS) {   // prueba local: estilo vacío
     await pag.route(/tiles\.openfreemap\.org\/styles/, r => r.fulfill({ json: { version: 8, sources: {}, layers: [{ id: 'f', type: 'background', paint: { 'background-color': '#0b1220' } }] } }));
