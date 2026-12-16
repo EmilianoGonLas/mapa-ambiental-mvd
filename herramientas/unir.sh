@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Une las escenas grabadas (partes/<formato>-<escena>/c*.jpg) y arma video y GIF en media/.
 set -euo pipefail
-sudo apt-get install -y -qq ffmpeg >/dev/null
+sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
 mkdir -p media
 for f in horizontal cuadrado; do
   d="todo-$f"; mkdir -p "$d"; n=0; : > "$d/escenas.txt"
