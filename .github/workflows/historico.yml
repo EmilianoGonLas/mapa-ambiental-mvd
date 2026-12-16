@@ -22,7 +22,7 @@ jobs:
       - name: Instalar R
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq r-base-core r-cran-sf r-cran-jsonlite >/dev/null
+          sudo apt-get install -y -qq r-base-core r-cran-sf r-cran-jsonlite r-cran-data.table >/dev/null
       - name: Explorar
         if: inputs.modo == 'explorar'
         run: Rscript R/explorar.R

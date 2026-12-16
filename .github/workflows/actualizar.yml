@@ -26,10 +26,13 @@ jobs:
       - name: Instalar R y paquetes
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends r-base-core r-cran-sf r-cran-jsonlite
+          sudo apt-get install -y -qq --no-install-recommends r-base-core r-cran-sf r-cran-jsonlite r-cran-data.table
 
       - name: Descargar datos de la IM y generar capas
         run: Rscript R/actualizar.R
+
+      - name: Sumar los últimos días al histórico
+        run: Rscript R/historico.R || echo "No se pudo actualizar el histórico; las capas del día quedan igual."
 
       - name: Guardar cambios
         run: |
