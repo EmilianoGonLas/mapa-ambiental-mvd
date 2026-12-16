@@ -87,6 +87,16 @@ ultimo_recurso <- function(dataset) {
   r$url[orden[1]]
 }
 
+# Lluvia de un día a partir de los registros de una estación, en orden de hora.
+# Algunas estaciones meteorológicas informan un acumulado que solo crece (p. ej. Colón);
+# los pluviómetros informan lo caído en cada intervalo. Se detecta cuál es el caso.
+lluvia_dia <- function(v) {
+  v <- v[!is.na(v)]
+  if (!length(v)) return(NA_real_)
+  if (mean(v > 0) > 0.8 && max(v) > 2) { d <- diff(v); sum(d[d > 0 & d < 50]) }
+  else sum(v[v < 50])
+}
+
 # ---- 1. Lluvia de hoy (15 pluviómetros, cada 5 minutos) --------------------
 capa("lluvia", {
   d <- leer_csv(paste0(IM, "/vistas/pluviometros_dia_actual?format=csv"))
@@ -95,12 +105,12 @@ capa("lluvia", {
   # la lectura de las 00:00 corresponde al intervalo que cierra el día anterior
   d <- d[format(t, "%H:%M:%S") != "00:00:00", ]
   d$mm <- num(d$precipitacion)
-  ag <- aggregate(mm ~ estacion_id + estacion_descripcion + ubicacion_lon + ubicacion_lat,
-                  data = d, FUN = sum, na.action = na.pass)
-  ult <- aggregate(fecha_medida ~ estacion_id, data = d, FUN = max)
-  ag <- merge(ag, ult, by = "estacion_id")
-  ag$mm <- round(ag$mm, 1)
-  names(ag) <- c("id", "estacion", "lon", "lat", "lluvia_mm_hoy", "ultima_medida")
+  d <- d[order(d$estacion_id, d$fecha_medida), ]
+  ag <- do.call(rbind, lapply(split(d, d$estacion_id), function(x) data.frame(
+    id = x$estacion_id[1], estacion = x$estacion_descripcion[1],
+    lon = x$ubicacion_lon[1], lat = x$ubicacion_lat[1],
+    lluvia_mm_hoy = round(lluvia_dia(x$mm), 1), ultima_medida = max(x$fecha_medida))))
+  ag$lluvia_mm_hoy[is.na(ag$lluvia_mm_hoy)] <- 0
   guardar(puntos(ag, "lon", "lat"), "lluvia",
           "Lluvia acumulada desde las 00:00 de hoy (mm)",
           max(ag$ultima_medida))

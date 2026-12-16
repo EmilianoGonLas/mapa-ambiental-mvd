@@ -9,51 +9,56 @@ permissions:
 jobs:
   grabar:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 45
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - nombre: horizontal
-            ancho: 1280
-            alto: 720
-            gif: 960
-          - nombre: cuadrado
-            ancho: 1080
-            alto: 1080
-            gif: 720
+        formato: [horizontal, cuadrado]
+        escena: [vuelo, playas, fecha, ciudad]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Instalar Playwright y ffmpeg
+      - name: Instalar Playwright
         run: |
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
-          sudo apt-get install -y ffmpeg
-      - name: Grabar
+      - name: Grabar escena
         run: |
           python3 -m http.server 8000 --directory docs >/dev/null 2>&1 &
           sleep 2
-          node herramientas/grabar.js http://localhost:8000/ cuadros ${{ matrix.ancho }} ${{ matrix.alto }} 20
-      - name: Codificar
-        run: |
-          mkdir -p salida
-          bash herramientas/codificar.sh cuadros salida/mapa-${{ matrix.nombre }} 20 ${{ matrix.gif }}
-          cp cuadros/c0230.jpg salida/mapa-${{ matrix.nombre }}-cuadro.jpg || true
+          if [ "${{ matrix.formato }}" = "horizontal" ]; then T="1280 720"; else T="1080 1080"; fi
+          node herramientas/grabar.js http://localhost:8000/ cuadros $T 20 ${{ matrix.escena }}
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.nombre }}
-          path: salida/
+          name: ${{ matrix.formato }}-${{ matrix.escena }}
+          path: cuadros/
+          retention-days: 3
 
-  publicar:
+  codificar:
     needs: grabar
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          path: media
-          merge-multiple: true
+          path: partes
+      - name: Unir escenas y codificar
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p media
+          for f in horizontal cuadrado; do
+            mkdir -p "todo-$f"; n=0; : > "todo-$f/escenas.txt"
+            for e in vuelo playas fecha ciudad; do
+              echo "$e $n" >> "todo-$f/escenas.txt"
+              for c in $(ls partes/$f-$e/c*.jpg | sort); do cp "$c" "$(printf 'todo-%s/c%04d.jpg' $f $n)"; n=$((n+1)); done
+            done
+            echo "fin $n" >> "todo-$f/escenas.txt"
+            if [ $f = horizontal ]; then A=960; else A=720; fi
+            bash herramientas/codificar.sh "todo-$f" "media/mapa-$f" 20 $A
+            cp "todo-$f/c0150.jpg" "media/mapa-$f-cuadro.jpg"
+          done
       - name: Subir a la rama videos
         run: |
           cd media

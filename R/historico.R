@@ -117,6 +117,16 @@ capa <- function(nombre, expr) {
   tryCatch(expr, error = function(e) message("  ERROR en ", nombre, ": ", conditionMessage(e)))
 }
 
+# Lluvia de un día a partir de los registros de una estación, en orden de hora.
+# Algunas estaciones meteorológicas informan un acumulado que solo crece (p. ej. Colón);
+# los pluviómetros informan lo caído en cada intervalo. Se detecta cuál es el caso.
+lluvia_dia <- function(v) {
+  v <- v[!is.na(v)]
+  if (!length(v)) return(NA_real_)
+  if (mean(v > 0) > 0.8 && max(v) > 2) { d <- diff(v); sum(d[d > 0 & d < 50]) }
+  else sum(v[v < 50])
+}
+
 # ---- aire: PM2.5 y ozono (datos minutales) ----------------------------------
 aire <- function(nombre, columna) capa(nombre, {
   d <- rbindlist(lapply(urls(nombre), function(u) {
@@ -149,7 +159,8 @@ capa("lluvia", {
   # la lectura de las 00:00 cierra el día anterior
   d[, dia := as.Date(t - 1, tz = "America/Montevideo")]
   d <- d[dia >= DESDE & dia <= HOY]
-  r <- d[, .(mm = round(sum(mm, na.rm = TRUE), 1), lon = lon[1], lat = lat[1]), by = .(estacion, dia)]
+  setorder(d, estacion, t)
+  r <- d[, .(mm = round(lluvia_dia(mm), 1), lon = lon[1], lat = lat[1]), by = .(estacion, dia)][!is.na(mm)]
   fusionar_series(file.path(H, "lluvia.json"), r, "mm")
 })
 
@@ -196,7 +207,8 @@ capa("contenedores", {
              dias = as.integer(floor(as.numeric(difftime(
                as.POSIXct(substr(fecha_datos, 1, 19), tz = "America/Montevideo"),
                as.POSIXct(substr(ult_levante, 1, 19), tz = "America/Montevideo"), units = "days")))))]
-    x <- x[!is.na(dias) & dias >= 0 & dia >= DESDE & dia <= HOY]
+    # más de 60 días sin levantar: casi seguro fuera de servicio (la vista del día no los muestra)
+    x <- x[!is.na(dias) & dias >= 0 & dias <= 60 & dia >= DESDE & dia <= HOY]
     for (k in split(x, by = "dia")) {
       fecha <- as.character(k$dia[1])
       resumen[[fecha]] <- c(nrow(k), sum(k$dias > 3))
