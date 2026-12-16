@@ -216,7 +216,8 @@ function capaLluvia(gj) {
   capasMapa.lluvia = ['lluvia-base', 'lluvia-col'];
   if (mapa.getStyle().glyphs) {
     mapa.addLayer({ id: 'lluvia-et', type: 'symbol', source: 'lluvia-pts', minzoom: 10.5,
-      layout: { 'text-field': ['concat', ['to-string', ['get', 'lluvia_mm_hoy']], ' mm'], 'text-font': FUENTE_TXT_B,
+      layout: { 'text-field': ['case', ['>', ['to-number', ['get', 'lluvia_mm_hoy'], 0], 0],
+        ['concat', ['to-string', ['get', 'lluvia_mm_hoy']], ' mm'], ''], 'text-font': FUENTE_TXT_B,
         'text-size': 11, 'text-offset': [0, 1.4], 'text-allow-overlap': false },
       paint: { 'text-color': '#b6d5f8', 'text-halo-color': '#0b1220', 'text-halo-width': 1.4 } });
     capasMapa.lluvia.push('lluvia-et');
