@@ -665,6 +665,9 @@ async function iniciar() {
 
 iniciar().catch(e => {
   console.error(e);
-  $('#intro p').textContent = 'No se pudo cargar el mapa. Probá recargar la página.';
+  const c = document.createElement('canvas');
+  const gl = c.getContext('webgl2') || c.getContext('webgl');
+  $('#intro p').textContent = gl ? 'No se pudo cargar el mapa. Probá recargar la página.'
+    : 'Este navegador no tiene activada la aceleración gráfica (WebGL), que el mapa 3D necesita.';
 });
 })();

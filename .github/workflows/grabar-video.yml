@@ -23,7 +23,7 @@ jobs:
       - name: Instalar Playwright
         run: |
           npm install --no-save playwright@1.49.1
-          npx playwright install --with-deps chromium
+          for i in 1 2 3; do npx playwright install --with-deps chromium && break; sleep 20; done
       - name: Grabar escena
         run: |
           python3 -m http.server 8000 --directory docs >/dev/null 2>&1 &

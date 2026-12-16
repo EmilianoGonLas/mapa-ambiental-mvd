@@ -12,7 +12,7 @@ const MAPLIBRE_LOCAL = process.env.MAPLIBRE_LOCAL; // solo para pruebas sin acce
 
 (async () => {
   fs.mkdirSync(SALIDA, { recursive: true });
-  const nav = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const nav = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
   const pag = await nav.newPage({ viewport: { width: +ANCHO, height: +ALTO }, deviceScaleFactor: 1 });
   pag.on('pageerror', e => console.log('[error de página]', e.message));
   if (process.env.SIN_TESELAS) {   // prueba local: estilo vacío
@@ -22,9 +22,10 @@ const MAPLIBRE_LOCAL = process.env.MAPLIBRE_LOCAL; // solo para pruebas sin acce
     await pag.route(/unpkg\.com\/maplibre-gl@[^/]+\/dist\/maplibre-gl\.(js|css)$/, r =>
       r.fulfill({ path: path.join(MAPLIBRE_LOCAL, path.basename(new URL(r.request().url()).pathname)) }));
   }
+  // el reloj queda quieto desde antes de cargar: solo avanza cuando el guion lo pide
   await pag.clock.install({ time: new Date('2026-12-16T12:00:00Z') });
-  await pag.goto(URL, { waitUntil: 'domcontentloaded' });
   await pag.clock.pauseAt(new Date('2026-12-16T12:00:01Z'));
+  await pag.goto(URL, { waitUntil: 'domcontentloaded' });
 
   // cargar: avanzar el reloj de a poco hasta que la página esté lista
   for (let i = 0; i < 600; i++) {
@@ -126,7 +127,7 @@ const MAPLIBRE_LOCAL = process.env.MAPLIBRE_LOCAL; // solo para pruebas sin acce
   if (!termino) {
     await pag.evaluate(() => {
       document.querySelector('#f-hoy')?.click();
-      window.mapaMVD.flyTo({ center: [-56.1925, -34.9055], zoom: 15.2, pitch: 68, bearing: 35, duration: 4000, essential: true });
+      window.mapaMVD.flyTo({ center: [-56.1925, -34.9055], zoom: 14.7, pitch: 64, bearing: 35, duration: 4000, essential: true });
     });
     await grabar(4.3);
     await pag.evaluate(() => window.mapaMVD.easeTo({ bearing: 75, duration: 3000, easing: t => t, essential: true }));
