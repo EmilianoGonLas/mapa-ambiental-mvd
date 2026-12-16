@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa ambiental de Montevideo</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --ink:#1f2933; --muted:#616e7c; --line:#e4e7eb; --bg:#ffffff; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); }
+  #app { display:flex; height:100%; }
+  #panel { width:320px; flex:none; overflow-y:auto; padding:18px 18px 24px; border-right:1px solid var(--line); background:var(--bg); }
+  #map { flex:1; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 16px; line-height:1.4; }
+  .capa { border-top:1px solid var(--line); padding:12px 0; }
+  .capa label { display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px; cursor:pointer; }
+  .capa .desc { color:var(--muted); font-size:12.5px; margin:4px 0 0 24px; line-height:1.4; }
+  .capa .fecha { color:var(--muted); font-size:12px; margin:4px 0 0 24px; }
+  .capa .error { color:#b42318; font-size:12px; margin:4px 0 0 24px; }
+  .leyenda { margin:8px 0 0 24px; font-size:12.5px; }
+  .leyenda div { display:flex; align-items:center; gap:6px; margin:2px 0; }
+  .sw { width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.25); flex:none; }
+  .pie { margin-top:16px; color:var(--muted); font-size:12px; line-height:1.5; }
+  .pie a { color:inherit; }
+  .leaflet-popup-content { font-size:13px; line-height:1.45; }
+  .leaflet-popup-content b { font-size:14px; }
+  .nota { color:var(--muted); font-size:12px; }
+  @media (max-width: 760px) {
+    #app { flex-direction:column; }
+    #panel { width:100%; height:42%; border-right:none; border-bottom:1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <h1>Mapa ambiental de Montevideo</h1>
+    <p class="sub">Datos abiertos de la Intendencia de Montevideo, actualizados automáticamente todos los días.<br>
+      <span id="actualizado">Cargando…</span></p>
+    <div id="capas"></div>
+    <p class="pie">
+      Fuente: <a href="https://catalogodatos.gub.uy/organization/intendencia-montevideo" target="_blank" rel="noopener">Catálogo de Datos Abiertos, Intendencia de Montevideo</a>.
+      Los colores de aire y playas usan como referencia guías de la OMS y son indicativos: no reemplazan la habilitación oficial de playas ni los informes de la IM.
+      La ubicación de los puntos de playa es aproximada.
+    </p>
+  </aside>
+  <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const mapa = L.map('map', { preferCanvas: true }).setView([-34.86, -56.18], 11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19
+}).addTo(mapa);
+
+const fmt = (v, d = 1) => (v === null || v === undefined || v === '') ? '—' : Number(v).toFixed(d).replace('.', ',');
+const circulo = (latlng, color, r = 8) => L.circleMarker(latlng, {
+  radius: r, color: '#333', weight: 1, fillColor: color, fillOpacity: .85
+});
+
+// Escalas de color (referencias indicativas)
+const colPM25 = v => v <= 15 ? '#2e9e5b' : v <= 25 ? '#f2c94c' : v <= 37.5 ? '#f2994a' : '#d64545';   // OMS 2021, 24 h
+const colO3   = v => v <= 100 ? '#2e9e5b' : v <= 120 ? '#f2c94c' : v <= 160 ? '#f2994a' : '#d64545';  // OMS 2021, 8 h
+const colEnt  = v => v === null ? '#9aa5b1' : v <= 40 ? '#2e9e5b' : v <= 200 ? '#f2c94c' : v <= 500 ? '#f2994a' : '#d64545'; // OMS 2003
+const colDias = v => v <= 1 ? '#2e9e5b' : v <= 3 ? '#f2c94c' : v <= 7 ? '#f2994a' : '#d64545';
+const colLluvia = v => v <= 0 ? '#cfd8e3' : v < 5 ? '#9ecae1' : v < 20 ? '#4292c6' : v < 50 ? '#2171b5' : '#08306b';
+
+const CAPAS = [
+  { id: 'pm25', nombre: 'Aire: PM2.5', on: true,
+    desc: 'Material particulado fino, promedio de las últimas 24 h con datos (µg/m³).',
+    leyenda: [['#2e9e5b','≤ 15 (guía OMS)'],['#f2c94c','15–25'],['#f2994a','25–37,5'],['#d64545','> 37,5']],
+    punto: (p, ll) => circulo(ll, colPM25(p.promedio_24h), 11),
+    popup: p => `<b>${p.estacion}</b><br>PM2.5 promedio 24 h: <b>${fmt(p.promedio_24h)}</b> µg/m³<br>Último valor: ${fmt(p.ultimo,0)} · Máximo 24 h: ${fmt(p.maximo_24h,0)}<br><span class="nota">${p.fecha}</span>` },
+  { id: 'ozono', nombre: 'Aire: ozono', on: false,
+    desc: 'Ozono troposférico, promedio de las últimas 24 h con datos (µg/m³).',
+    leyenda: [['#2e9e5b','≤ 100 (guía OMS 8 h)'],['#f2c94c','100–120'],['#f2994a','120–160'],['#d64545','> 160']],
+    punto: (p, ll) => circulo(ll, colO3(p.promedio_24h), 11),
+    popup: p => `<b>${p.estacion}</b><br>O₃ promedio 24 h: <b>${fmt(p.promedio_24h)}</b> µg/m³<br>Último valor: ${fmt(p.ultimo,0)} · Máximo 24 h: ${fmt(p.maximo_24h,0)}<br><span class="nota">${p.fecha}</span>` },
+  { id: 'playas', nombre: 'Playas: calidad del agua', on: true,
+    desc: 'Media geométrica de enterococos de los últimos muestreos (UFC/100 ml) y presencia de cianobacterias.',
+    leyenda: [['#2e9e5b','≤ 40'],['#f2c94c','41–200'],['#f2994a','201–500'],['#d64545','> 500'],['#9aa5b1','sin dato']],
+    punto: (p, ll) => circulo(ll, colEnt(p.mg_enterococos), 9),
+    popup: p => `<b>${p.nombre}</b><br>Media geométrica de enterococos: <b>${fmt(p.mg_enterococos,0)}</b><br>`
+      + `Último muestreo (${p.fecha_muestra || '—'}): enterococos ${fmt(p.enterococos,0)}`
+      + `${p.cianobacterias ? '<br>Cianobacterias: ' + p.cianobacterias : ''}`
+      + `${p.tipo ? '<br>Muestra: ' + p.tipo : ''}<br><span class="nota">Ubicación ${p.precision}</span>` },
+  { id: 'lluvia', nombre: 'Lluvia de hoy', on: false,
+    desc: 'Lluvia acumulada desde las 00:00 en los pluviómetros de la IM (mm).',
+    leyenda: [['#cfd8e3','0'],['#9ecae1','< 5'],['#4292c6','5–20'],['#2171b5','20–50'],['#08306b','≥ 50']],
+    punto: (p, ll) => circulo(ll, colLluvia(p.lluvia_mm_hoy), 9),
+    popup: p => `<b>${p.estacion}</b><br>Lluvia hoy: <b>${fmt(p.lluvia_mm_hoy)}</b> mm<br><span class="nota">Última medida: ${p.ultima_medida}</span>` },
+  { id: 'limnigrafos', nombre: 'Nivel de agua (limnígrafos)', on: false,
+    desc: 'Último nivel medido en los sensores de nivel de la IM (m).',
+    leyenda: [['#3b82f6','sensor de nivel']],
+    punto: (p, ll) => circulo(ll, '#3b82f6', 9),
+    popup: p => `<b>${p.nombre}</b><br>Nivel: <b>${fmt(p.nivel,2)}</b> m<br>Mín./máx. 24 h: ${fmt(p.nivel_min_24h,2)} / ${fmt(p.nivel_max_24h,2)} m<br><span class="nota">${p.fecha}</span>` },
+  { id: 'contenedores', nombre: 'Contenedores: días sin levantar', on: false,
+    desc: 'Estado de la recolección de residuos domiciliarios en cada contenedor.',
+    leyenda: [['#2e9e5b','0–1 días'],['#f2c94c','2–3'],['#f2994a','4–7'],['#d64545','más de 7']],
+    punto: (p, ll) => circulo(ll, colDias(p.dias), 3.5),
+    popup: p => `<b>Contenedor</b> ${p.cod_recorrido} · posición ${p.posicion}<br>Días sin levantar: <b>${p.dias}</b>` },
+];
+
+async function cargarJSON(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+(async () => {
+  // Límites de municipios (capa base)
+  try {
+    const mun = await cargarJSON('data/municipios.geojson');
+    L.geoJSON(mun, {
+      style: { color: '#52606d', weight: 1.2, fill: false, dashArray: '4 3' },
+      onEachFeature: (f, l) => l.bindTooltip('Municipio ' + f.properties.municipio, { sticky: true })
+    }).addTo(mapa);
+  } catch (e) { /* sin límites */ }
+
+  let meta = { capas: {} };
+  try {
+    meta = await cargarJSON('data/meta.json');
+    document.getElementById('actualizado').textContent = 'Última actualización: ' + meta.actualizado;
+  } catch (e) {
+    document.getElementById('actualizado').textContent = 'Sin datos de actualización.';
+  }
+
+  const panel = document.getElementById('capas');
+  for (const c of CAPAS) {
+    const info = meta.capas[c.id] || {};
+    const div = document.createElement('div');
+    div.className = 'capa';
+    div.innerHTML = `<label><input type="checkbox" ${c.on ? 'checked' : ''}> ${c.nombre}</label>
+      <div class="desc">${c.desc}</div>
+      ${info.ok === false ? `<div class="error">No se pudo actualizar en la última corrida.</div>` : ''}
+      ${info.fecha_datos ? `<div class="fecha">Datos al ${info.fecha_datos}</div>` : ''}
+      <div class="leyenda">${c.leyenda.map(([col, t]) => `<div><span class="sw" style="background:${col}"></span>${t}</div>`).join('')}</div>`;
+    panel.appendChild(div);
+
+    let capa = null;
+    try {
+      const gj = await cargarJSON(`data/${c.id}.geojson`);
+      capa = L.geoJSON(gj, {
+        pointToLayer: (f, latlng) => c.punto(f.properties, latlng),
+        onEachFeature: (f, l) => l.bindPopup(c.popup(f.properties))
+      });
+      if (c.on) capa.addTo(mapa);
+    } catch (e) {
+      div.querySelector('.desc').insertAdjacentHTML('afterend', '<div class="error">Capa no disponible todavía.</div>');
+    }
+    div.querySelector('input').addEventListener('change', ev => {
+      if (!capa) return;
+      ev.target.checked ? capa.addTo(mapa) : mapa.removeLayer(capa);
+    });
+  }
+})();
+</script>
+</body>
+</html>
