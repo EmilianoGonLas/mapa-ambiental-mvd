@@ -163,8 +163,12 @@ capa("lluvia", {
   # la lectura de las 00:00 cierra el día anterior
   d[, dia := as.Date(t - 1, tz = "America/Montevideo")]
   d <- d[dia >= DESDE & dia <= HOY]
+  # algunos archivos repiten la misma hora con valores distintos: se queda el mayor
+  d <- d[, .(mm = max(mm, na.rm = TRUE), lon = lon[1], lat = lat[1], dia = dia[1]), by = .(estacion, t)]
+  d <- d[is.finite(mm)]
   setorder(d, estacion, t)
-  r <- d[, .(mm = round(lluvia_dia(mm), 1), lon = lon[1], lat = lat[1]), by = .(estacion, dia)][!is.na(mm)]
+  r <- d[, .(mm = round(lluvia_dia(mm), 1), lon = lon[1], lat = lat[1]), by = .(estacion, dia)]
+  r <- r[!is.na(mm) & mm <= 250]          # más de 250 mm en un día: dato no confiable
   fusionar_series(file.path(H, "lluvia.json"), r, "mm")
 })
 
