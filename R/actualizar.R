@@ -87,15 +87,15 @@ ultimo_recurso <- function(dataset) {
   r$url[orden[1]]
 }
 
-# Lluvia de un día a partir de los registros de una estación, en orden de hora.
-# Los equipos no informan lo caído en cada intervalo: informan un acumulado que sube con
-# cada vuelco del pluviómetro (0,254 mm) y se reinicia cada tanto. Por eso la lluvia del
-# día es la suma de las subidas entre un registro y el siguiente.
+# Lluvia de un día a partir de los registros de una estación.
+# Los equipos informan un acumulado, no lo caído en cada intervalo. La mayoría lo reinicia
+# a medianoche (el registro de las 00:00 trae el total del día anterior) y alguno, como
+# Colón, acumula sin reiniciar. En los dos casos la lluvia del día es el máximo menos el
+# mínimo de los registros del día.
 lluvia_dia <- function(v) {
   v <- v[!is.na(v)]
-  if (length(v) < 2) return(if (length(v)) 0 else NA_real_)
-  d <- diff(v)
-  sum(d[d > 0 & d < 30])
+  if (!length(v)) return(NA_real_)
+  max(v) - min(v)
 }
 
 # ---- 1. Lluvia de hoy (15 pluviómetros, cada 5 minutos) --------------------

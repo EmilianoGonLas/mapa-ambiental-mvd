@@ -120,15 +120,15 @@ capa <- function(nombre, expr) {
   tryCatch(expr, error = function(e) message("  ERROR en ", nombre, ": ", conditionMessage(e)))
 }
 
-# Lluvia de un día a partir de los registros de una estación, en orden de hora.
-# Los equipos no informan lo caído en cada intervalo: informan un acumulado que sube con
-# cada vuelco del pluviómetro (0,254 mm) y se reinicia cada tanto. Por eso la lluvia del
-# día es la suma de las subidas entre un registro y el siguiente.
+# Lluvia de un día a partir de los registros de una estación.
+# Los equipos informan un acumulado, no lo caído en cada intervalo. La mayoría lo reinicia
+# a medianoche (el registro de las 00:00 trae el total del día anterior) y alguno, como
+# Colón, acumula sin reiniciar. En los dos casos la lluvia del día es el máximo menos el
+# mínimo de los registros del día.
 lluvia_dia <- function(v) {
   v <- v[!is.na(v)]
-  if (length(v) < 2) return(if (length(v)) 0 else NA_real_)
-  d <- diff(v)
-  sum(d[d > 0 & d < 30])
+  if (!length(v)) return(NA_real_)
+  max(v) - min(v)
 }
 
 # ---- aire: PM2.5 y ozono (datos minutales) ----------------------------------
@@ -163,10 +163,6 @@ capa("lluvia", {
   # la lectura de las 00:00 cierra el día anterior
   d[, dia := as.Date(t - 1, tz = "America/Montevideo")]
   d <- d[dia >= DESDE & dia <= HOY]
-  # algunos archivos repiten la misma hora con valores distintos: se queda el mayor
-  d <- d[, .(mm = max(mm, na.rm = TRUE), lon = lon[1], lat = lat[1], dia = dia[1]), by = .(estacion, t)]
-  d <- d[is.finite(mm)]
-  setorder(d, estacion, t)
   r <- d[, .(mm = round(lluvia_dia(mm), 1), lon = lon[1], lat = lat[1]), by = .(estacion, dia)]
   r <- r[!is.na(mm) & mm <= 250]          # más de 250 mm en un día: dato no confiable
   fusionar_series(file.path(H, "lluvia.json"), r, "mm")
