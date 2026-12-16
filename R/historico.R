@@ -3,6 +3,7 @@
 # Histórico diario de las capas del mapa (para el selector de fecha).
 #
 #   Rscript R/historico.R completo   reconstruye todo desde 2024
+#   Rscript R/historico.R completo lluvia,pm25   reconstruye solo esas capas
 #   Rscript R/historico.R            actualiza solo el período en curso
 #                                    (lo llama R/actualizar.R en cada corrida)
 #
@@ -112,19 +113,22 @@ fusionar_series <- function(archivo, d, valores) {
                   names(dias)[1], names(dias)[length(dias)]))
 }
 
+SOLO <- if (length(args) > 1) strsplit(args[2], ",")[[1]] else NULL   # p. ej. "completo lluvia"
 capa <- function(nombre, expr) {
+  if (!is.null(SOLO) && !nombre %in% SOLO) return(invisible())   # expr no se evalúa
   message("Histórico: ", nombre)
   tryCatch(expr, error = function(e) message("  ERROR en ", nombre, ": ", conditionMessage(e)))
 }
 
 # Lluvia de un día a partir de los registros de una estación, en orden de hora.
-# Algunas estaciones meteorológicas informan un acumulado que solo crece (p. ej. Colón);
-# los pluviómetros informan lo caído en cada intervalo. Se detecta cuál es el caso.
+# Los equipos no informan lo caído en cada intervalo: informan un acumulado que sube con
+# cada vuelco del pluviómetro (0,254 mm) y se reinicia cada tanto. Por eso la lluvia del
+# día es la suma de las subidas entre un registro y el siguiente.
 lluvia_dia <- function(v) {
   v <- v[!is.na(v)]
-  if (!length(v)) return(NA_real_)
-  if (mean(v > 0) > 0.8 && max(v) > 2) { d <- diff(v); sum(d[d > 0 & d < 50]) }
-  else sum(v[v < 50])
+  if (length(v) < 2) return(if (length(v)) 0 else NA_real_)
+  d <- diff(v)
+  sum(d[d > 0 & d < 30])
 }
 
 # ---- aire: PM2.5 y ozono (datos minutales) ----------------------------------

@@ -6,6 +6,9 @@ on:
       modo:
         description: "explorar o completo"
         default: completo
+      capas:
+        description: "capas a reconstruir, separadas por coma (vacío = todas)"
+        default: ""
 
 permissions:
   contents: write
@@ -28,7 +31,7 @@ jobs:
         run: Rscript R/explorar.R
       - name: Reconstruir
         if: inputs.modo == 'completo'
-        run: Rscript R/historico.R completo
+        run: Rscript R/historico.R completo ${{ inputs.capas }}
       - name: Subir cambios
         if: inputs.modo == 'completo'
         run: |

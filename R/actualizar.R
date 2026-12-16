@@ -88,13 +88,14 @@ ultimo_recurso <- function(dataset) {
 }
 
 # Lluvia de un día a partir de los registros de una estación, en orden de hora.
-# Algunas estaciones meteorológicas informan un acumulado que solo crece (p. ej. Colón);
-# los pluviómetros informan lo caído en cada intervalo. Se detecta cuál es el caso.
+# Los equipos no informan lo caído en cada intervalo: informan un acumulado que sube con
+# cada vuelco del pluviómetro (0,254 mm) y se reinicia cada tanto. Por eso la lluvia del
+# día es la suma de las subidas entre un registro y el siguiente.
 lluvia_dia <- function(v) {
   v <- v[!is.na(v)]
-  if (!length(v)) return(NA_real_)
-  if (mean(v > 0) > 0.8 && max(v) > 2) { d <- diff(v); sum(d[d > 0 & d < 50]) }
-  else sum(v[v < 50])
+  if (length(v) < 2) return(if (length(v)) 0 else NA_real_)
+  d <- diff(v)
+  sum(d[d > 0 & d < 30])
 }
 
 # ---- 1. Lluvia de hoy (15 pluviómetros, cada 5 minutos) --------------------
