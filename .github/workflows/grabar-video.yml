@@ -38,6 +38,7 @@ jobs:
 
   codificar:
     needs: grabar
+    if: always()
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -45,20 +46,7 @@ jobs:
         with:
           path: partes
       - name: Unir escenas y codificar
-        run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null
-          mkdir -p media
-          for f in horizontal cuadrado; do
-            mkdir -p "todo-$f"; n=0; : > "todo-$f/escenas.txt"
-            for e in vuelo playas fecha ciudad; do
-              echo "$e $n" >> "todo-$f/escenas.txt"
-              for c in $(ls partes/$f-$e/c*.jpg | sort); do cp "$c" "$(printf 'todo-%s/c%04d.jpg' $f $n)"; n=$((n+1)); done
-            done
-            echo "fin $n" >> "todo-$f/escenas.txt"
-            if [ $f = horizontal ]; then A=960; else A=720; fi
-            bash herramientas/codificar.sh "todo-$f" "media/mapa-$f" 20 $A
-            cp "todo-$f/c0150.jpg" "media/mapa-$f-cuadro.jpg"
-          done
+        run: bash herramientas/unir.sh
       - name: Subir a la rama videos
         run: |
           cd media
