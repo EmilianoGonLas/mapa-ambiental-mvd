@@ -45,6 +45,9 @@ const fechaCorta = s => {
   const [a, m, d] = f.split('-');
   return `${d}/${m}${h ? ' ' + h.slice(0, 5) : ''}`;
 };
+const fechaLarga = s => { if (!s) return ''; const [a, m, d] = String(s).slice(0, 10).split('-'); return `${d}/${m}/${a}`; };
+const isoDia = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const sumarDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoDia(d); };
 const cargar = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ICONOS = {
@@ -197,13 +200,26 @@ function capaContenedores(gj) {
   cursorMano('cont-pts');
 }
 
+const columnasLluvia = gj => ({ type: 'FeatureCollection', features: gj.features.map(f => {
+  const mm = +f.properties.lluvia_mm_hoy || 0;
+  return { type: 'Feature', properties: { ...f.properties, mm, h: 120 + mm * 140 },
+    geometry: { type: 'Polygon', coordinates: circuloPoligono(f.geometry.coordinates, 240) } };
+}) });
+// las columnas "crecen" al aparecer
+function crecerLluvia(espera = 0) {
+  const dur = reducirMov ? 0 : 2200;
+  setTimeout(() => {
+    const t0 = performance.now();
+    const paso = t => {
+      const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+      mapa.setPaintProperty('lluvia-col', 'fill-extrusion-height', ['*', ['get', 'h'], e]);
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }, reducirMov ? 0 : espera);
+}
 function capaLluvia(gj) {
-  const cols = { type: 'FeatureCollection', features: gj.features.map(f => {
-    const mm = +f.properties.lluvia_mm_hoy || 0;
-    return { type: 'Feature', properties: { ...f.properties, mm, h: 120 + mm * 140 },
-      geometry: { type: 'Polygon', coordinates: circuloPoligono(f.geometry.coordinates, 240) } };
-  }) };
-  mapa.addSource('lluvia', { type: 'geojson', data: cols });
+  mapa.addSource('lluvia', { type: 'geojson', data: columnasLluvia(gj) });
   mapa.addSource('lluvia-pts', { type: 'geojson', data: gj });
   mapa.addLayer({ id: 'lluvia-base', type: 'circle', source: 'lluvia-pts',
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 6, 14, 26], 'circle-color': '#338ced',
@@ -222,14 +238,7 @@ function capaLluvia(gj) {
       paint: { 'text-color': '#b6d5f8', 'text-halo-color': '#0b1220', 'text-halo-width': 1.4 } });
     capasMapa.lluvia.push('lluvia-et');
   }
-  // las columnas "crecen" al aparecer
-  const t0 = performance.now(), dur = reducirMov ? 0 : 2200;
-  const crecer = t => {
-    const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
-    mapa.setPaintProperty('lluvia-col', 'fill-extrusion-height', ['*', ['get', 'h'], e]);
-    if (k < 1) requestAnimationFrame(crecer);
-  };
-  setTimeout(() => requestAnimationFrame(crecer), reducirMov ? 0 : 3800);
+  crecerLluvia(3800);
   mapa.on('click', 'lluvia-col', e => {
     const p = e.features[0].properties;
     abrirPopup(e.lngLat, popupHTML({ titulo: p.estacion.replace(/^(Estación Meteorológica|Pluviómetro) - /, ''),
@@ -281,6 +290,7 @@ function capaPlayas(gj) {
 }
 
 function marcadoresAire(capa, gj, estFn, nombreCont) {
+  (marcadores[capa] || []).forEach(m => m.remove());
   marcadores[capa] = gj.features.map(f => {
     const p = f.properties, [col, txt] = estFn(p.promedio_24h);
     const vel = { [EST.bueno]: '3s', [EST.alerta]: '2.2s', [EST.serio]: '1.5s', [EST.critico]: '1s' }[col] || '3s';
@@ -292,15 +302,19 @@ function marcadoresAire(capa, gj, estFn, nombreCont) {
     el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${nombreCont} en ${p.estacion}: ${txt}`);
     el.addEventListener('click', ev => {
       ev.stopPropagation();
-      abrirPopup(f.geometry.coordinates, popupHTML({ titulo: p.estacion, sub: `${nombreCont} · promedio de 24 h`,
-        valor: num(p.promedio_24h), unidad: 'µg/m³', estado: [col, txt],
-        filas: [['Último valor', num(p.ultimo, 0) + ' µg/m³'], ['Máximo 24 h', num(p.maximo_24h, 0) + ' µg/m³'], ['Datos al', fechaCorta(p.fecha)]] }));
+      const filas = p.historico
+        ? [['Máximo del día', num(p.maximo_24h, 0) + ' µg/m³'], ['Día', fechaLarga(p.fecha)]]
+        : [['Último valor', num(p.ultimo, 0) + ' µg/m³'], ['Máximo 24 h', num(p.maximo_24h, 0) + ' µg/m³'], ['Datos al', fechaCorta(p.fecha)]];
+      abrirPopup(f.geometry.coordinates, popupHTML({ titulo: p.estacion,
+        sub: `${nombreCont} · ${p.historico ? 'promedio del día' : 'promedio de 24 h'}`,
+        valor: num(p.promedio_24h), unidad: 'µg/m³', estado: [col, txt], filas }));
     });
     return new maplibregl.Marker({ element: el }).setLngLat(f.geometry.coordinates).addTo(mapa);
   });
 }
 
 function marcadoresLimnigrafos(gj) {
+  (marcadores.limnigrafos || []).forEach(m => m.remove());
   marcadores.limnigrafos = gj.features.map(f => {
     const p = f.properties, el = document.createElement('div');
     el.className = 'sensor';
@@ -309,8 +323,9 @@ function marcadoresLimnigrafos(gj) {
     el.addEventListener('click', ev => {
       ev.stopPropagation();
       abrirPopup(f.geometry.coordinates, popupHTML({ titulo: p.nombre, sub: 'Limnígrafo · nivel de agua',
-        valor: num(p.nivel, 2), unidad: 'm', filas: [['Mínimo 24 h', num(p.nivel_min_24h, 2) + ' m'],
-          ['Máximo 24 h', num(p.nivel_max_24h, 2) + ' m'], ['Medido', fechaCorta(p.fecha)]] }));
+        valor: num(p.nivel, 2), unidad: 'm', filas: [[p.historico ? 'Mínimo del día' : 'Mínimo 24 h', num(p.nivel_min_24h, 2) + ' m'],
+          [p.historico ? 'Máximo del día' : 'Máximo 24 h', num(p.nivel_max_24h, 2) + ' m'],
+          [p.historico ? 'Día' : 'Medido', p.historico ? fechaLarga(p.fecha) : fechaCorta(p.fecha)]] }));
     });
     return new maplibregl.Marker({ element: el }).setLngLat(f.geometry.coordinates).addTo(mapa);
   });
@@ -376,6 +391,7 @@ function armarPanel(meta, fallidas) {
       <div class="capa-cuerpo"><div>
         <p class="capa-desc">${c.desc}</p>
         ${fallidas.has(c.id) || info.ok === false ? '<p class="capa-error">No se pudo actualizar en la última corrida.</p>' : ''}
+        <p class="capa-sindato" hidden>No hay datos de esta capa para el día elegido.</p>
         ${info.fecha_datos ? `<p class="capa-fecha">Datos al ${fechaCorta(info.fecha_datos)}</p>` : ''}
         ${ley}
       </div></div>`;
@@ -390,35 +406,47 @@ function armarPanel(meta, fallidas) {
 }
 
 // ---------------------------------------------------------------- indicadores
-function armarKPIs(datos) {
+let datosVista = {};      // datos que se muestran ahora (hoy o un día pasado)
+function valoresKPI(datos, extra = {}) {
   const kp = (id, v, dec = 0) => animarNumero(document.querySelector(`[data-n="${id}"]`), v, dec);
-  const chip = (sel, [col, txt]) => {
+  const chip = (sel, est) => {
     const el = document.querySelector(sel);
-    if (el) el.insertAdjacentHTML('afterend', `<span class="estado"><i style="background:${col}"></i>${txt}</span>`);
+    if (!el) return;
+    el.parentElement.querySelectorAll('.estado').forEach(x => x.remove());
+    if (est) el.insertAdjacentHTML('afterend', `<span class="estado"><i style="background:${est[0]}"></i>${est[1]}</span>`);
   };
-  if (datos.playas) {
-    const f = datos.playas.features, con = f.filter(x => x.properties.mg_enterococos != null);
-    kp('kpi-playas', con.filter(x => x.properties.mg_enterococos <= 200).length);
-    $('#kpi-playas-de').textContent = `de ${con.length}`;
-  }
+  const sinDato = id => { const el = document.querySelector(`[data-n="${id}"]`); el.textContent = '—'; };
+  if (datos.playas && datos.playas.features.length) {
+    const con = datos.playas.features.filter(x => x.properties.mg_enterococos != null);
+    if (con.length) kp('kpi-playas', con.filter(x => x.properties.mg_enterococos <= 200).length); else sinDato('kpi-playas');
+    $('#kpi-playas-de').textContent = con.length ? `de ${con.length}` : 'sin muestreos';
+  } else { sinDato('kpi-playas'); $('#kpi-playas-de').textContent = ''; }
   if (datos.pm25 && datos.pm25.features.length) {
     const m = datos.pm25.features.reduce((a, b) => (b.properties.promedio_24h > a.properties.promedio_24h ? b : a));
     kp('kpi-pm25', m.properties.promedio_24h, 1);
-    $('#kpi-pm25-pie').textContent = `promedio 24 h · ${m.properties.estacion}`;
+    $('#kpi-pm25-pie').textContent = `${extra.pasado ? 'promedio del día' : 'promedio 24 h'} · ${m.properties.estacion}`;
     chip('#kpi-pm25-pie', estPM25(m.properties.promedio_24h));
-  }
+  } else { sinDato('kpi-pm25'); $('#kpi-pm25-pie').textContent = 'sin datos'; chip('#kpi-pm25-pie', null); }
+  $('#kpi-lluvia-et').textContent = extra.pasado ? 'Lluvia del día' : 'Lluvia hoy';
   if (datos.lluvia && datos.lluvia.features.length) {
     const m = datos.lluvia.features.reduce((a, b) => ((+b.properties.lluvia_mm_hoy) > (+a.properties.lluvia_mm_hoy) ? b : a));
     kp('kpi-lluvia', +m.properties.lluvia_mm_hoy, 1);
     $('#kpi-lluvia-pie').textContent = +m.properties.lluvia_mm_hoy > 0
-      ? 'máximo · ' + m.properties.estacion.replace(/^(Estación Meteorológica|Pluviómetro) - /, '') : 'sin lluvia registrada hoy';
-  }
-  if (datos.contenedores && datos.contenedores.features.length) {
+      ? 'máximo · ' + m.properties.estacion.replace(/^(Estación Meteorológica|Pluviómetro) - /, '')
+      : (extra.pasado ? 'sin lluvia registrada' : 'sin lluvia registrada hoy');
+  } else { sinDato('kpi-lluvia'); $('#kpi-lluvia-pie').textContent = 'sin datos'; }
+  if (extra.contResumen) {
+    const [total, dem] = extra.contResumen;
+    kp('kpi-cont', total ? 100 * dem / total : null, 1);
+  } else if (datos.contenedores && datos.contenedores.features.length) {
     const f = datos.contenedores.features;
     kp('kpi-cont', 100 * f.filter(x => x.properties.dias > 3).length / f.length, 1);
-  }
+  } else sinDato('kpi-cont');
+}
+
+function armarKPIs() {
   document.querySelectorAll('.kpi').forEach(k => k.addEventListener('click', () => {
-    const id = k.dataset.capa, gj = datos[id];
+    const id = k.dataset.capa, gj = datosVista[id];
     mostrarCapa(id, true);
     document.querySelectorAll('.capa').forEach(c => c.classList.toggle('abierta', c.id === 'capa-' + id));
     document.getElementById('capa-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -428,6 +456,123 @@ function armarKPIs(datos) {
     pausarGiro();
     mapa.fitBounds(b, { padding: margenes(), maxZoom: 13.5, pitch: en3D ? 55 : 0, duration: reducirMov ? 0 : 2200 });
   }));
+}
+
+// ---------------------------------------------------------------- días pasados
+const FC = features => ({ type: 'FeatureCollection', features });
+const punto = (c, properties) => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: c } });
+const historico = {};     // archivos ya cargados
+const cargarHist = nombre => (historico[nombre] ??= cargar(`data/historico/${nombre}`).catch(() => null));
+let datosHoy = {}, fechaHoy = null, indiceHist = null, fallidasHoy = new Set();
+
+// Serie por estación -> GeoJSON del día
+function serieDia(h, dia, props) {
+  if (!h || !h.dias[dia]) return null;
+  return FC(h.dias[dia].map(([i, ...v]) => punto(h.estaciones[i].c, { ...props(h.estaciones[i].n, v), historico: true, fecha: dia })));
+}
+
+// Playas: último muestreo y media geométrica de los últimos 5 en los 45 días previos
+function playasDia(h, dia) {
+  if (!h) return null;
+  const fin = dia + ' 23:59', desde = sumarDias(dia, -45);
+  const nulo = v => (v === null || v === undefined || v === 'NA' || v === '') ? null : v;
+  return FC(h.puntos.map(p => {
+    const ms = (h.muestras[p.codigo] || []).filter(m => m[0] <= fin && m[0].slice(0, 10) >= desde);
+    const u = ms[ms.length - 1];
+    const ult5 = ms.slice(-5).map(m => nulo(m[1])).filter(v => v !== null).map(v => Math.max(1, +v));
+    const mg = ult5.length ? Math.round(Math.exp(ult5.reduce((a, v) => a + Math.log(v), 0) / ult5.length)) : null;
+    return punto(p.c, { codigo: p.codigo, nombre: p.nombre, historico: true,
+      fecha_muestra: u ? u[0] : null, enterococos: u ? nulo(u[1]) : null, temperatura: u ? nulo(u[2]) : null,
+      cianobacterias: u ? nulo(u[3]) : null, tipo: u ? nulo(u[4]) : null, mg_enterococos: mg });
+  }));
+}
+
+async function datosDelDia(dia) {
+  const [pm, oz, ll, li, pl, cr, cu, cd] = await Promise.all(['pm25.json', 'ozono.json', 'lluvia.json', 'limnigrafos.json',
+    'playas.json', 'contenedores_resumen.json', 'contenedores_ubic.json'].map(cargarHist)
+    .concat([cargar(`data/historico/contenedores/${dia}.json`).catch(() => null)]));
+  const aire = (n, [prom, max]) => ({ estacion: n, promedio_24h: prom, maximo_24h: max, ultimo: null });
+  const d = {
+    pm25: serieDia(pm, dia, aire),
+    ozono: serieDia(oz, dia, aire),
+    lluvia: serieDia(ll, dia, (n, [mm]) => ({ estacion: n, lluvia_mm_hoy: mm, ultima_medida: dia })),
+    limnigrafos: serieDia(li, dia, (n, [u, mn, mx]) => ({ nombre: n, nivel: u, nivel_min_24h: mn, nivel_max_24h: mx })),
+    playas: playasDia(pl, dia),
+    contenedores: (cd && cu) ? FC(cd.map(([i, dias]) => {
+      const [clave, lon, lat] = cu[i]; const [rec, pos] = clave.split('#');
+      return punto([lon, lat], { cod_recorrido: rec, posicion: pos, dias });
+    })) : null,
+  };
+  return { datos: d, contResumen: cr && cr[dia] ? cr[dia] : null };
+}
+
+// Pone en el mapa los datos de un día (o los de hoy)
+function mostrarDatos(datos, pasado) {
+  const vacio = FC([]);
+  const ok = id => datos[id] && datos[id].features.length;
+  const fuente = (id, gj) => { const s = mapa.getSource(id); if (s) s.setData(gj); };
+  if (mapa.getSource('lluvia')) {
+    fuente('lluvia', columnasLluvia(datos.lluvia || vacio)); fuente('lluvia-pts', datos.lluvia || vacio);
+    mapa.setPaintProperty('lluvia-col', 'fill-extrusion-height', 0); crecerLluvia(150);
+  } else if (ok('lluvia')) capaLluvia(datos.lluvia);
+  if (mapa.getSource('playas')) fuente('playas', datos.playas || vacio); else if (ok('playas')) capaPlayas(datos.playas);
+  if (mapa.getSource('contenedores')) fuente('contenedores', datos.contenedores || vacio);
+  else if (ok('contenedores')) capaContenedores(datos.contenedores);
+  marcadoresAire('pm25', datos.pm25 || vacio, estPM25, 'PM2.5');
+  marcadoresAire('ozono', datos.ozono || vacio, estO3, 'Ozono');
+  marcadoresLimnigrafos(datos.limnigrafos || vacio);
+  // respetar los interruptores y avisar qué capas no tienen datos ese día
+  CAPAS.forEach(c => {
+    if (c.id === 'municipios') return;
+    const chk = document.querySelector(`#capa-${c.id} input`);
+    mostrarCapa(c.id, chk ? chk.checked : c.on);
+    const nota = document.querySelector(`#capa-${c.id} .capa-sindato`);
+    if (nota) nota.hidden = !!ok(c.id) || (!pasado && !fallidasHoy.has(c.id));
+    document.getElementById('capa-' + c.id)?.classList.toggle('vacia', pasado && !ok(c.id));
+    const sub = document.querySelector(`#capa-${c.id} .capa-tit small`);
+    if (c.id === 'lluvia') document.querySelector('#capa-lluvia .capa-tit').firstChild.textContent = pasado ? 'Lluvia del día' : 'Lluvia de hoy';
+    if (c.id === 'contenedores' && sub) sub.textContent = pasado ? '4 días o más sin levantar' : 'Días sin levantar';
+  });
+  document.querySelectorAll('.capa-fecha').forEach(el => { el.hidden = pasado; });
+  datosVista = datos;
+}
+
+async function irAFecha(dia) {
+  if (!dia || !indiceHist) return;
+  dia = dia < indiceHist.desde ? indiceHist.desde : dia > fechaHoy ? fechaHoy : dia;
+  const input = $('#f-input'); input.value = dia;
+  $('#f-sig').disabled = dia >= fechaHoy; $('#f-ant').disabled = dia <= indiceHist.desde;
+  $('#f-hoy').hidden = dia === fechaHoy;
+  if (popup) popup.remove();
+  const pasado = dia !== fechaHoy;
+  document.body.classList.toggle('pasado', pasado);
+  if (!pasado) {
+    mostrarDatos(datosHoy, false); valoresKPI(datosHoy);
+    $('#actualizado').textContent = textoActualizado;
+    return;
+  }
+  $('#fecha').classList.add('cargando');
+  try {
+    const { datos, contResumen } = await datosDelDia(dia);
+    if ($('#f-input').value !== dia) return;   // el usuario ya eligió otro día
+    mostrarDatos(datos, true); valoresKPI(datos, { pasado: true, contResumen });
+    $('#actualizado').textContent = `Mostrando el ${fechaLarga(dia)} · datos históricos de la Intendencia`;
+  } finally { $('#fecha').classList.remove('cargando'); }
+}
+
+let textoActualizado = '';
+async function armarFecha(meta) {
+  indiceHist = await cargar('data/historico/indice.json').catch(() => null);
+  if (!indiceHist) return;                     // sin histórico: el selector no aparece
+  fechaHoy = (meta.actualizado || isoDia(new Date())).slice(0, 10);
+  const input = $('#f-input');
+  input.min = indiceHist.desde; input.max = fechaHoy; input.value = fechaHoy;
+  $('#fecha').hidden = false;
+  input.addEventListener('change', () => irAFecha(input.value));
+  $('#f-ant').addEventListener('click', () => irAFecha(sumarDias(input.value, -1)));
+  $('#f-sig').addEventListener('click', () => irAFecha(sumarDias(input.value, 1)));
+  $('#f-hoy').addEventListener('click', () => irAFecha(fechaHoy));
+  $('#f-sig').disabled = true; $('#f-hoy').hidden = true;
 }
 
 function margenes() {
@@ -500,11 +645,15 @@ async function iniciar() {
   intentar('ozono', gj => marcadoresAire('ozono', gj, estO3, 'Ozono'));
   intentar('limnigrafos', marcadoresLimnigrafos);
 
-  $('#actualizado').textContent = meta.actualizado
+  textoActualizado = meta.actualizado
     ? `Datos abiertos de la Intendencia · actualizado el ${fechaCorta(meta.actualizado)}` : 'Datos abiertos de la Intendencia de Montevideo';
+  $('#actualizado').textContent = textoActualizado;
+  datosHoy = datos; datosVista = datos; fallidasHoy = fallidas;
   armarPanel(meta, fallidas);
-  armarKPIs(datos);
+  armarKPIs();
+  valoresKPI(datos);
   controlesCamara();
+  armarFecha(meta);
 
   // entrada: se va la pantalla de carga y la cámara vuela hacia la ciudad inclinada
   $('#intro').classList.add('fuera');

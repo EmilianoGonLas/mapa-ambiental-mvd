@@ -32,6 +32,12 @@
       <h1>Montevideo <em>ambiental</em></h1>
       <p id="actualizado">Datos abiertos de la Intendencia · actualizando…</p>
     </div>
+    <div id="fecha" hidden>
+      <button id="f-ant" title="Día anterior" aria-label="Día anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <input type="date" id="f-input" aria-label="Elegir fecha">
+      <button id="f-sig" title="Día siguiente" aria-label="Día siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="f-hoy" title="Volver a hoy">Hoy</button>
+    </div>
   </div>
   <div id="kpis">
     <article class="kpi" data-capa="playas">
@@ -45,7 +51,7 @@
       <span class="kpi-pie" id="kpi-pm25-pie">promedio 24 h</span>
     </article>
     <article class="kpi" data-capa="lluvia">
-      <span class="kpi-et">Lluvia hoy</span>
+      <span class="kpi-et" id="kpi-lluvia-et">Lluvia hoy</span>
       <span class="kpi-val"><b data-n="kpi-lluvia" data-dec="1">–</b><small>mm</small></span>
       <span class="kpi-pie" id="kpi-lluvia-pie">máximo entre pluviómetros</span>
     </article>

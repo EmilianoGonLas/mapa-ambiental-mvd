@@ -184,3 +184,30 @@ body.listo .maplibregl-ctrl-bottom-left { opacity: 1; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .estacion .rotulo em { font-style: normal; font-weight: 500; color: var(--texto-2); margin-right: 5px; }
+
+/* ---------- Selector de fecha ---------- */
+#fecha { margin-left: auto; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 12px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); flex: none; }
+#fecha[hidden] { display: none; }
+#fecha button { height: 30px; min-width: 30px; border: 0; border-radius: 9px; background: transparent; color: var(--texto-2);
+  cursor: pointer; display: grid; place-items: center; font: 600 12px Inter, sans-serif; padding: 0 8px; }
+#fecha button svg { width: 16px; height: 16px; }
+#fecha button:hover:not(:disabled) { background: rgba(255,255,255,.08); color: var(--texto); }
+#fecha button:disabled { opacity: .3; cursor: default; }
+#fecha button[hidden] { display: none; }
+#f-hoy { color: var(--acento) !important; }
+#f-input { background: transparent; border: 0; color: var(--texto); font: 600 13px Inter, sans-serif; color-scheme: dark;
+  padding: 4px 2px; width: 128px; cursor: pointer; font-variant-numeric: tabular-nums; }
+#f-input:focus-visible { outline: 2px solid var(--acento); border-radius: 6px; }
+#fecha.cargando { animation: cargando 1s ease-in-out infinite alternate; }
+@keyframes cargando { from { box-shadow: 0 0 0 0 rgba(79,209,197,0); } to { box-shadow: 0 0 0 3px rgba(79,209,197,.35); } }
+body.pasado .vivo { background: var(--texto-3); }
+body.pasado .vivo::after { display: none; }
+body.pasado .capa-error { display: none; }
+.capa-sindato { margin: 0 0 8px 40px; color: var(--alerta, #fbb315); font-size: 12px; }
+@media (max-width: 760px) {
+  .marca { flex-wrap: wrap; }
+  #fecha { margin-left: 22px; }
+}
+.capa.vacia .capa-tit, .capa.vacia .capa-ico { opacity: .45; }
+.capa.vacia .capa-tit small::after { content: " · sin datos ese día"; }
