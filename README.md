@@ -21,7 +21,7 @@ Los colores de aire y playas usan como referencia guías de la OMS (PM2.5 24 h: 
 ## Cómo funciona
 
 ```
-Datos abiertos IM ──► R/actualizar.R ──► docs/data/*.geojson ──► docs/index.html (Leaflet)
+Datos abiertos IM ──► R/actualizar.R ──► docs/data/*.geojson ──► docs/index.html (MapLibre 3D)
                          ▲                                              │
        GitHub Actions (08:00 y 18:00)                         GitHub Pages (gratis)
 ```
@@ -29,6 +29,13 @@ Datos abiertos IM ──► R/actualizar.R ──► docs/data/*.geojson ──�
 1. `R/actualizar.R` descarga los datos, calcula los indicadores y guarda un GeoJSON por capa en `docs/data/`, más `meta.json` con la fecha y el estado de cada capa. Si una capa falla, las demás se actualizan igual y la página lo avisa.
 2. `.github/workflows/actualizar.yml` corre el script dos veces por día y sube los cambios.
 3. GitHub Pages publica la carpeta `docs/`.
+
+## La página
+
+- `docs/index.html`, `docs/estilo.css` y `docs/app.js`: mapa en 3D hecho con [MapLibre GL JS](https://maplibre.org/), con el mapa de fondo de [OpenFreeMap](https://openfreemap.org/) (gratis y sin API key; si no responde, usa OpenStreetMap).
+- Al abrir, la cámara vuela hacia Montevideo con el mapa inclinado y gira despacio. Los botones de abajo a la izquierda pausan el giro, pasan de 3D a 2D y vuelven a centrar.
+- Lluvia en columnas 3D que crecen con los milímetros, estaciones de aire con un pulso más rápido cuanto peor es el aire, playas con un halo que late, mapa de calor de contenedores demorados y edificios en 3D al acercarse.
+- Arriba, cuatro indicadores del día; al tocarlos, el mapa va a esa capa.
 
 Para correrlo a mano: `Rscript R/actualizar.R` desde la raíz del repositorio (requiere los paquetes `sf` y `jsonlite`).
 
