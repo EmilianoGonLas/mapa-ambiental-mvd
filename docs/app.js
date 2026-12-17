@@ -578,7 +578,9 @@ async function armarFecha(meta) {
 }
 
 function margenes() {
-  return esMovil() ? { top: 200, bottom: 120, left: 30, right: 70 } : { top: 240, bottom: 60, left: 60, right: 400 };
+  if (!esMovil()) return { top: 240, bottom: 60, left: 60, right: 400 };
+  const cab = document.getElementById('cabecera').getBoundingClientRect();
+  return { top: Math.round(cab.bottom) + 30, bottom: 90, left: 30, right: 70 };
 }
 
 // ---------------------------------------------------------------- cámara
@@ -613,6 +615,15 @@ function controlesCamara() {
     tir.setAttribute('aria-expanded', String(!cerrado));
   });
   if (window.innerWidth <= 760) { $('#panel').classList.add('cerrado'); tir.setAttribute('aria-expanded', 'false'); }
+  // En el celular el resumen arranca compacto para dejar ver el mapa; el botón lo agranda.
+  const pleg = $('#cab-plegar');
+  const plegarCab = compacto => {
+    $('#cabecera').classList.toggle('compacta', compacto);
+    pleg.setAttribute('aria-expanded', String(!compacto));
+  };
+  pleg.addEventListener('click', () => plegarCab(!$('#cabecera').classList.contains('compacta')));
+  tir.addEventListener('click', () => { if (esMovil() && !$('#panel').classList.contains('cerrado')) plegarCab(true); });
+  if (esMovil()) plegarCab(true);
   actualizarBotones();
 }
 

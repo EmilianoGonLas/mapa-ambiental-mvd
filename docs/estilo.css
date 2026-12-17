@@ -218,3 +218,28 @@ body.pasado .capa-error { display: none; }
 #f-input { color: transparent; }
 #f-input:focus { color: var(--texto); }
 .f-caja:focus-within #f-texto { opacity: 0; }
+
+/* ---------- Resumen compacto en el celular ---------- */
+#cab-plegar { display: none; }
+@media (max-width: 760px) {
+  #cab-plegar { display: grid; place-items: center; margin-left: auto; width: 34px; height: 34px; flex: none; border: 0; border-radius: 10px;
+    background: rgba(255,255,255,.06); color: var(--texto-2); cursor: pointer; }
+  #cab-plegar svg { width: 18px; height: 18px; transition: transform .3s; }
+  .marca { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; row-gap: 10px; }
+  #fecha { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
+  #panel:not(.cerrado) ~ #camara { display: none; }
+  #cabecera.compacta { padding: 10px 12px; }
+  #cabecera.compacta #cab-plegar svg { transform: rotate(180deg); }
+  #cabecera.compacta .marca h1 { font-size: 18px; }
+  #cabecera.compacta #actualizado { display: none; }
+  #cabecera.compacta .marca { row-gap: 8px; }
+  #cabecera.compacta #kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 6px; margin: 8px 0 0; padding: 0; }
+  #cabecera.compacta .kpi { padding: 6px 7px; gap: 0; border-radius: 10px; }
+  #cabecera.compacta .kpi:hover { transform: none; }
+  #cabecera.compacta .kpi-et, #cabecera.compacta .kpi-pie, #cabecera.compacta .kpi .estado { display: none; }
+  #cabecera.compacta .kpi::before { content: attr(data-corto); font-size: 10px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #cabecera.compacta .kpi-val { gap: 2px; white-space: nowrap; }
+  #cabecera.compacta .kpi-val b { font-size: 17px; }
+  #cabecera.compacta .kpi-val small { font-size: 10.5px; }
+}
