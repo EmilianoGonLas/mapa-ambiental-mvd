@@ -2,7 +2,7 @@
 "type": "FeatureCollection",
 "name": "ozono",
 "features": [
-{ "type": "Feature", "properties": { "estacion": "Colón", "ultimo": 16.0, "promedio_24h": 67.3, "maximo_24h": 122.0, "fecha": "2026-12-15 23:59" }, "geometry": { "type": "Point", "coordinates": [ -56.224168, -34.798337 ] } },
-{ "type": "Feature", "properties": { "estacion": "Curva de Maroñas", "ultimo": 20.0, "promedio_24h": 38.4, "maximo_24h": 79.0, "fecha": "2026-12-15 23:59" }, "geometry": { "type": "Point", "coordinates": [ -56.133249, -34.85896 ] } }
+{ "type": "Feature", "properties": { "estacion": "Colón", "ultimo": 65.0, "promedio_24h": 61.2, "maximo_24h": 124.0, "fecha": "2026-12-16 23:59" }, "geometry": { "type": "Point", "coordinates": [ -56.224168, -34.798337 ] } },
+{ "type": "Feature", "properties": { "estacion": "Curva de Maroñas", "ultimo": 51.0, "promedio_24h": 36.2, "maximo_24h": 85.0, "fecha": "2026-12-16 23:59" }, "geometry": { "type": "Point", "coordinates": [ -56.133249, -34.85896 ] } }
 ]
 }

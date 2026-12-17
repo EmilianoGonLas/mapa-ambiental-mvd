@@ -1,32 +1,36 @@
 {
-  "actualizado": "2026-12-16 22:40",
+  "actualizado": "2026-12-17 14:08",
   "zona_horaria": "America/Montevideo",
   "capas": {
     "lluvia": {
       "ok": true,
       "n": 15,
-      "fecha_datos": "2026-12-16 22:40:00",
+      "fecha_datos": "2026-12-17 14:05:00",
       "nota": "Lluvia acumulada desde las 00:00 de hoy (mm)"
     },
     "limnigrafos": {
       "ok": true,
       "n": 2,
-      "fecha_datos": "2026-12-16 21:43:11",
+      "fecha_datos": "2026-12-17 14:04:08",
       "nota": "Último nivel medido (m)"
     },
     "contenedores": {
       "ok": true,
-      "n": 9624,
-      "fecha_datos": "2026-12-15 16:21",
+      "n": 9625,
+      "fecha_datos": "2026-12-17 13:02",
       "nota": "Días sin levantar por contenedor"
     },
     "pm25": {
-      "ok": false,
-      "error": "cannot open the connection to 'https://catalogodatos.gub.uy/api/3/action/package_show?id=intendencia-montevideo-datos-por-estacion-pm-2-5'"
+      "ok": true,
+      "n": 2,
+      "fecha_datos": "2026-12-16 23:59",
+      "nota": "PM2.5 (µg/m³): promedio de las últimas 24 h con datos"
     },
     "ozono": {
-      "ok": false,
-      "error": "cannot open the connection to 'https://catalogodatos.gub.uy/api/3/action/package_show?id=intendencia-montevideo-calidad-del-aire-ozono-o3'"
+      "ok": true,
+      "n": 2,
+      "fecha_datos": "2026-12-16 23:59",
+      "nota": "Ozono (µg/m³): promedio de las últimas 24 h con datos"
     },
     "playas": {
       "ok": true,
