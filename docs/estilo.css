@@ -243,3 +243,10 @@ body.pasado .capa-error { display: none; }
   #cabecera.compacta .kpi-val b { font-size: 17px; }
   #cabecera.compacta .kpi-val small { font-size: 10.5px; }
 }
+
+/* enlace al mapa de movilidad */
+.marca .otro-mapa { margin-left: auto; font-size: 12px; font-weight: 600; text-decoration: none; padding: 6px 10px; border-radius: 10px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); color: var(--texto-2); white-space: nowrap; }
+.marca .otro-mapa:hover { color: var(--texto); background: rgba(255,255,255,.09); }
+.marca .otro-mapa + #cab-plegar + #fecha { margin-left: 0; }
+@media (max-width: 760px) { .marca .otro-mapa { display: none; } }
