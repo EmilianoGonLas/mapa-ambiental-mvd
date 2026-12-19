@@ -2,7 +2,7 @@
 "type": "FeatureCollection",
 "name": "pm25",
 "features": [
-{ "type": "Feature", "properties": { "estacion": "Curva de Maroñas", "ultimo": 3.0, "promedio_24h": 7.3, "maximo_24h": 63.0, "fecha": "2026-12-17 16:45" }, "geometry": { "type": "Point", "coordinates": [ -56.133249, -34.85896 ] } },
-{ "type": "Feature", "properties": { "estacion": "Museo Romántico", "ultimo": 3.0, "promedio_24h": 4.6, "maximo_24h": 33.0, "fecha": "2026-12-17 23:58" }, "geometry": { "type": "Point", "coordinates": [ -56.20693, -34.906452 ] } }
+{ "type": "Feature", "properties": { "estacion": "Curva de Maroñas", "ultimo": 24.0, "promedio_24h": 9.7, "maximo_24h": 33.0, "fecha": "2026-12-18 23:59" }, "geometry": { "type": "Point", "coordinates": [ -56.133249, -34.85896 ] } },
+{ "type": "Feature", "properties": { "estacion": "Museo Romántico", "ultimo": 37.0, "promedio_24h": 6.7, "maximo_24h": 43.0, "fecha": "2026-12-18 23:59" }, "geometry": { "type": "Point", "coordinates": [ -56.20693, -34.906452 ] } }
 ]
 }

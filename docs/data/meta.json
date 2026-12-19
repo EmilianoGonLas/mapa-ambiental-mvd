@@ -1,35 +1,35 @@
 {
-  "actualizado": "2026-12-18 21:00",
+  "actualizado": "2026-12-19 12:43",
   "zona_horaria": "America/Montevideo",
   "capas": {
     "lluvia": {
       "ok": true,
       "n": 16,
-      "fecha_datos": "2026-12-18 20:55:00",
+      "fecha_datos": "2026-12-19 12:40:00",
       "nota": "Lluvia acumulada desde las 00:00 de hoy (mm)"
     },
     "limnigrafos": {
       "ok": true,
       "n": 2,
-      "fecha_datos": "2026-12-18 20:30:57",
+      "fecha_datos": "2026-12-19 12:31:48",
       "nota": "Último nivel medido (m)"
     },
     "contenedores": {
       "ok": true,
-      "n": 9516,
-      "fecha_datos": "2026-12-18 20:00",
+      "n": 9517,
+      "fecha_datos": "2026-12-19 12:00",
       "nota": "Días sin levantar por contenedor"
     },
     "pm25": {
       "ok": true,
       "n": 2,
-      "fecha_datos": "2026-12-17 23:58",
+      "fecha_datos": "2026-12-18 23:59",
       "nota": "PM2.5 (µg/m³): promedio de las últimas 24 h con datos"
     },
     "ozono": {
       "ok": true,
       "n": 2,
-      "fecha_datos": "2026-12-17 16:45",
+      "fecha_datos": "2026-12-18 23:59",
       "nota": "Ozono (µg/m³): promedio de las últimas 24 h con datos"
     },
     "playas": {
