@@ -1,0 +1,81 @@
+{
+  "actualizado": "2026-12-19 14:19",
+  "zona_horaria": "America/Montevideo",
+  "capas": {
+    "buses_1": {
+      "ok": true,
+      "n": 17071,
+      "fecha_datos": null,
+      "nota": "Viajes de un día hábil"
+    },
+    "buses_2": {
+      "ok": true,
+      "n": 12100,
+      "fecha_datos": null,
+      "nota": "Viajes de un sábado"
+    },
+    "buses_3": {
+      "ok": true,
+      "n": 8859,
+      "fecha_datos": null,
+      "nota": "Viajes de un domingo"
+    },
+    "buses": {
+      "ok": true,
+      "nota": "Horarios teóricos por parada (se publican a diario)",
+      "fecha_datos": "2026-12-19"
+    },
+    "viajes": {
+      "ok": false,
+      "error": "'length = 7' in coercion to 'logical(1)'"
+    },
+    "paradas": {
+      "ok": true,
+      "n": 4983,
+      "fecha_datos": null,
+      "nota": "Paradas con boletos por día hábil y por hora"
+    },
+    "recorridos": {
+      "ok": true,
+      "n": 736,
+      "fecha_datos": null,
+      "nota": "Recorridos de las líneas con salidas y boletos por día hábil"
+    },
+    "transito": {
+      "ok": false,
+      "error": "'length = 7' in coercion to 'logical(1)'"
+    },
+    "bicicircuitos": {
+      "ok": true,
+      "n": 283,
+      "fecha_datos": null,
+      "nota": "Bicisendas, ciclovías y calles 30"
+    },
+    "bicicletarios": {
+      "ok": true,
+      "n": 196,
+      "fecha_datos": null,
+      "nota": "Estacionamientos para bicicletas"
+    },
+    "bici": {
+      "ok": false,
+      "error": "'length = 7' in coercion to 'logical(1)'"
+    },
+    "siniestros": {
+      "ok": false,
+      "error": "'length = 7' in coercion to 'logical(1)'"
+    },
+    "recargas": {
+      "ok": true,
+      "n": 3020,
+      "fecha_datos": null,
+      "nota": "Locales de recarga de la tarjeta STM"
+    },
+    "cargas": {
+      "ok": true,
+      "n": 4,
+      "fecha_datos": null,
+      "nota": "Zonas del régimen de circulación de vehículos de carga"
+    }
+  }
+}
