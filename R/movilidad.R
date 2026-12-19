@@ -159,8 +159,8 @@ MESES <- c(enero = 1, febrero = 2, marzo = 3, abril = 4, mayo = 5, junio = 6, ju
 
 # Recurso más reciente de un dataset mensual o anual del catálogo. Si el
 # catálogo no responde (pasa seguido), se usa la dirección de config/.
-ultimo_recurso <- function(clave) {
-  f <- fuentes[match(clave, fuentes[["clave"]])]
+ultimo_recurso <- function(cual) {
+  f <- fuentes[fuentes[["clave"]] == cual, ]
   if (nzchar(LOCAL)) return(f$url)
   url <- tryCatch({
     r <- fromJSON(paste0(CATALOG, f$dataset))$result$resources
