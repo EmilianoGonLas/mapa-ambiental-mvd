@@ -218,7 +218,7 @@ const lineas = {};      // linea -> {salidas, boletos, sublinea}
 function capaParadas(gj) {
   const conB = gj.features.filter(f => (f.properties.boletos || 0) > 0);
   const cols = { type: 'FeatureCollection', features: conB.map(f => ({ type: 'Feature', properties: f.properties,
-    geometry: { type: 'Polygon', coordinates: hexagono(f.geometry.coordinates, 38) } })) };
+    geometry: { type: 'Polygon', coordinates: hexagono(f.geometry.coordinates, 32) } })) };
   mapa.addSource('paradas', { type: 'geojson', data: gj });
   mapa.addSource('paradas-col', { type: 'geojson', data: cols });
   mapa.addLayer({ id: 'paradas-pt', type: 'circle', source: 'paradas', minzoom: 13,
@@ -427,7 +427,7 @@ function pintarReloj(forzar = false) {
   const enDiaHabil = reloj.tipo === 1;
   if (mapa.getLayer('paradas-col')) {
     const b = mezcla('horas');
-    mapa.setPaintProperty('paradas-col', 'fill-extrusion-height', ['*', enDiaHabil ? 1 : 0.55, ['*', 34, ['sqrt', b]]]);
+    mapa.setPaintProperty('paradas-col', 'fill-extrusion-height', ['*', enDiaHabil ? 1 : 0.55, ['*', 26, ['sqrt', b]]]);
     mapa.setPaintProperty('paradas-col', 'fill-extrusion-color', ['interpolate', ['linear'], b, 0, '#553c9a', 40, '#b83280', 150, ROSA, 400, '#fbd38d']);
   }
   if (mapa.getLayer('transito-pt')) {

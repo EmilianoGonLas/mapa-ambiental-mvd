@@ -309,3 +309,4 @@ body.listo #reloj { opacity: 1; transform: translate(calc(-50% - 180px), 0); }
   #panel:not(.cerrado) ~ #reloj { display: none; }
   .marca .otro-mapa { display: none; }
 }
+@media (max-width: 760px) { #camara { bottom: auto; } }

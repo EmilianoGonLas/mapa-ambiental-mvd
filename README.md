@@ -34,6 +34,25 @@ Todo es software libre y servicios gratuitos.
 - La ubicación de los puntos de playa es aproximada.
 - Próximas capas: calidad de arroyos, islas de calor, ecocentros y áreas liberadas.
 
+## Mapa de movilidad
+
+![Hora pico en Montevideo: ómnibus según el horario, boletos por parada y velocidad en avenidas](media/movilidad.jpg)
+
+**[Ver el mapa de movilidad →](https://emilianogonlas.github.io/mapa-ambiental-mvd/movilidad/)**
+
+Un segundo mapa, con el mismo diseño, con los datos de transporte de la Intendencia. Un reloj abajo recorre el día (o lo reproduce en dos minutos) y todas las capas cambian con la hora.
+
+| Capa | Qué se ve |
+|---|---|
+| Ómnibus | Cada ómnibus del STM ubicado según el horario teórico por parada (no es GPS) |
+| Boletos por parada | Columnas 3D con los boletos que se cortan en cada parada a esa hora, promedio de los días hábiles del último mes |
+| Recorridos | Las líneas, con grosor según las salidas por día y color según los boletos |
+| Tránsito en avenidas | Velocidad y vehículos por hora en los sensores de las principales avenidas |
+| Bicicleta | Bicisendas, ciclovías, calles 30, bicicletarios y el conteo diario de la ciclovía |
+| Siniestros, recarga STM y carga | Personas lesionadas en siniestros (2022), locales de recarga y zonas de circulación de carga |
+
+`R/movilidad.R` arma las capas en `docs/movilidad/data/` y GitHub Actions lo corre todos los días a las 6:30. Los archivos grandes (unos 3 GB de viajes del STM por mes) solo se procesan cuando la Intendencia publica un mes nuevo.
+
 ---
 
 Proyecto de Emiliano González.
