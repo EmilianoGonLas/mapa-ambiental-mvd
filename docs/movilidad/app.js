@@ -302,7 +302,8 @@ function capaSiniestros(gj) {
       'heatmap-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.75, 15.5, 0] } }, primeraCapaSimbolos());
   mapa.addLayer({ id: 'sin-pt', type: 'circle', source: 'siniestros', minzoom: 13.5,
     paint: { 'circle-radius': ['case', ['==', ['get', 'grave'], 1], 6, 3.5], 'circle-color': ['case', ['==', ['get', 'grave'], 1], '#dc3c3d', '#f18a59'],
-      'circle-stroke-color': '#0b1220', 'circle-stroke-width': 1, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 14.3, 0.9] } });
+      'circle-stroke-color': '#0b1220', 'circle-stroke-width': 1, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 14.3, 0.9] } },
+    mapa.getLayer('buses-estela') ? 'buses-estela' : undefined);
   capasMapa.siniestros = ['sin-calor', 'sin-pt'];
   mapa.on('click', 'sin-pt', e => { const p = e.features[0].properties;
     abrirPopup(e.lngLat, popupHTML({ titulo: titulo(p.tipo), sub: `${p.fecha} · ${p.hora} h`, estado: [p.grave ? '#dc3c3d' : '#f18a59', titulo(p.resultado)],
@@ -314,7 +315,7 @@ function capaRecargas(gj) {
   mapa.addSource('recargas', { type: 'geojson', data: gj });
   mapa.addLayer({ id: 'recargas-pt', type: 'circle', source: 'recargas',
     paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 1.8, 16, 6], 'circle-color': '#63b3ed', 'circle-opacity': 0.8,
-      'circle-stroke-color': '#0b1220', 'circle-stroke-width': 1 } });
+      'circle-stroke-color': '#0b1220', 'circle-stroke-width': 1 } }, mapa.getLayer('buses-estela') ? 'buses-estela' : undefined);
   capasMapa.recargas = ['recargas-pt'];
   mapa.on('click', 'recargas-pt', e => { const p = e.features[0].properties;
     abrirPopup(e.lngLat, popupHTML({ titulo: titulo(p.nombre), sub: p.direccion || '', filas: [['Servicios', p.servicios || '—'], ['Horario', String(p.horarios || '—').toLowerCase()]] })); });
@@ -508,9 +509,11 @@ const CAPAS = [
   { id: 'bicicletarios', nombre: 'Bicicletarios', sub: 'Estacionamiento de bicis', ico: 'estac', color: BICI['Ciclovía'], on: false,
     desc: 'Estacionamientos públicos para bicicletas. Aparecen al acercarte.', leyenda: [[BICI['Ciclovía'], 'bicicletario']] },
   { id: 'siniestros', nombre: 'Siniestros de tránsito', sub: 'Personas lesionadas', ico: 'alerta', color: '#f18a59', on: false,
+    carga: 'data/siniestros.geojson', crear: gj => capaSiniestros(gj),
     desc: 'Mapa de calor de las personas lesionadas en siniestros de tránsito. Los casos graves y fatales pesan más. Al acercarte aparece cada caso.',
     leyenda: [['#f18a59', 'herido leve'], ['#dc3c3d', 'grave o fallecido']] },
   { id: 'recargas', nombre: 'Recarga STM', sub: 'Locales de recarga de la tarjeta', ico: 'tarjeta', color: '#63b3ed', on: false,
+    carga: 'data/recargas.geojson', crear: gj => capaRecargas(gj),
     desc: 'Locales donde se puede recargar o tramitar la tarjeta STM.', leyenda: [['#63b3ed', 'local de recarga']] },
   { id: 'cargas', nombre: 'Circulación de carga', sub: 'Zonas con restricciones', ico: 'camion', color: '#f6ad55', on: false,
     desc: 'Zonas del régimen de circulación de vehículos de carga (resoluciones 1260/08 y 836/12).',
@@ -519,7 +522,15 @@ const CAPAS = [
     desc: 'Límites de los ocho municipios de Montevideo.', leyenda: [['#a0aec0', 'límite']] },
 ];
 
+// las capas apagadas al inicio y pesadas se bajan recién cuando se encienden
+const cargando = {};
 function mostrarCapa(id, ver) {
+  const def = CAPAS.find(c => c.id === id);
+  if (ver && def && def.carga && !capasMapa[id]) {
+    cargando[id] ??= cargar(def.carga).then(gj => { def.crear(gj); mostrarCapa(id, document.querySelector(`#capa-${id} input`)?.checked ?? true); })
+      .catch(e => { console.warn(e); const c = document.querySelector(`#capa-${id} .capa-desc`); if (c) c.insertAdjacentHTML('afterend', '<p class="capa-error">No se pudo cargar esta capa.</p>'); });
+    return;
+  }
   (capasMapa[id] || []).forEach(l => mapa.getLayer(l) && mapa.setLayoutProperty(l, 'visibility', ver ? 'visible' : 'none'));
   const chk = document.querySelector(`#capa-${id} input`); if (chk) chk.checked = ver;
 }
@@ -547,7 +558,7 @@ function extraCapa(id) {
 function armarPanel(fallidas) {
   const cont = $('#capas');
   CAPAS.forEach((c, i) => {
-    if (c.id !== 'buses' && c.id !== 'municipios' && !capasMapa[c.id]) return;
+    if (c.id !== 'buses' && !c.carga && !capasMapa[c.id]) return;
     const info = (meta.capas || {})[c.id] || {};
     const div = document.createElement('section');
     div.className = 'capa' + (i === 0 ? ' abierta' : ''); div.id = 'capa-' + c.id;
@@ -634,7 +645,7 @@ async function iniciar() {
 
   const archivos = { municipios: '../data/municipios.geojson', recorridos: 'data/recorridos.geojson', paradas: 'data/paradas.geojson',
     transito: 'data/transito.geojson', bicicircuitos: 'data/bicicircuitos.geojson', bicicletarios: 'data/bicicletarios.geojson',
-    siniestros: 'data/siniestros.geojson', recargas: 'data/recargas.geojson', cargas: 'data/cargas.geojson', bici: 'data/bici.json' };
+    cargas: 'data/cargas.geojson', bici: 'data/bici.json' };
   const claves = Object.keys(archivos);
   const promDatos = Promise.allSettled(claves.map(k => cargar(archivos[k])));
   const promMeta = cargar('data/meta.json').catch(() => ({ capas: {} }));
@@ -649,10 +660,8 @@ async function iniciar() {
   if (d.recorridos) d.recorridos.features.forEach(f => { const p = f.properties; if (!lineas[p.linea]) lineas[p.linea] = { salidas: p.salidas, boletos: p.boletos, sublinea: p.sublinea }; });
   if (d.cargas) capaCargas(d.cargas);
   if (d.municipios) capaMunicipios(d.municipios);
-  if (d.siniestros) capaSiniestros(d.siniestros);
   if (d.recorridos) capaRecorridos(d.recorridos);
   if (d.bicicircuitos || d.bicicletarios) capaBici(d.bicicircuitos, d.bicicletarios);
-  if (d.recargas) capaRecargas(d.recargas);
   if (d.paradas) capaParadas(d.paradas);
   if (d.transito) capaTransito(d.transito);
   capaBuses();

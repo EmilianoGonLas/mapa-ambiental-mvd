@@ -51,10 +51,13 @@ fuentes <- fread(file.path("config", "movilidad_fuentes.csv"), encoding = "UTF-8
 
 # ---- utilidades -------------------------------------------------------------
 
+# Se usa curl con reintentos: los archivos del STM pesan cientos de MB y
+# download.file corta las descargas largas.
 descargar <- function(url, ext = "") {
   tf <- tempfile(fileext = ext)
-  download.file(url, tf, quiet = TRUE, mode = "wb",
-                headers = c("User-Agent" = "mapa-ambiental-mvd (datos abiertos)"))
+  st <- system2("curl", c("-sSL", "--fail", "--retry", "4", "--retry-delay", "20", "--max-time", "2400",
+                          "-A", shQuote("mapa-ambiental-mvd (datos abiertos)"), "-o", shQuote(tf), shQuote(url)))
+  if (st != 0 || !file.exists(tf) || file.size(tf) == 0) stop("no se pudo bajar ", url, " (curl ", st, ")")
   tf
 }
 
@@ -138,7 +141,7 @@ capa <- function(nombre, expr) {
     message("  ERROR en ", nombre, ": ", conditionMessage(e))
     ant <- meta_ant$capas[[nombre]]
     # si falla, se conserva lo de la corrida anterior y se avisa
-    estado[[nombre]] <<- c(if (is.list(ant)) ant else list(), list(ok = FALSE, error = conditionMessage(e)))
+    estado[[nombre]] <<- modifyList(if (is.list(ant)) ant else list(), list(ok = FALSE, error = conditionMessage(e)))
   })
 }
 
