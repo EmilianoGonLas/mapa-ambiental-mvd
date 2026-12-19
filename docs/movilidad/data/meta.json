@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19 14:19",
+  "actualizado": "2026-12-19 14:26",
   "zona_horaria": "America/Montevideo",
   "capas": {
     "buses_1": {
@@ -27,7 +27,9 @@
     },
     "viajes": {
       "ok": false,
-      "error": "'length = 7' in coercion to 'logical(1)'"
+      "error": "'length = 7' in coercion to 'logical(1)'",
+      "ok.1": false,
+      "error.1": "cannot open URL 'https://ckan-data.montevideo.gub.uy/dataset/1205fc5c-b1b5-4478-b43e-c7411949ff15/resource/d344f4fa-4cf7-4865-a29d-b1badf56dc86/download/viajes_noviembre_de_2026.zip'"
     },
     "paradas": {
       "ok": true,
@@ -42,8 +44,13 @@
       "nota": "Recorridos de las líneas con salidas y boletos por día hábil"
     },
     "transito": {
-      "ok": false,
-      "error": "'length = 7' in coercion to 'logical(1)'"
+      "ok": true,
+      "n": 475,
+      "fecha_datos": "2026-12-18",
+      "nota": "Promedio de días hábiles por hora: velocidad (km/h) y vehículos por hora",
+      "fuente": "https://ckan-data.montevideo.gub.uy/dataset/d1f03efc-cf65-40cb-9426-9f5f63798648/resource/72a4d01f-b7d4-4902-91a1-03c60c78e175/download/velocidad_promedio_diciembre_2026.zip https://ckan-data.montevideo.gub.uy/dataset/a2b2243b-358f-4f03-b7bc-0a32c25ed10c/resource/93fe2df5-ee45-451b-b52a-cd070f76d21d/download/conteo_diciembre_2026.zip",
+      "mes": "diciembre 2026",
+      "vel_red": [38.2, 41.2, 42.5, 42.6, 41.5, 34.8, 31.3, 27.3, 23.8, 23.3, 23.1, 23.3, 23, 23.2, 22.9, 22.9, 21.8, 21, 22.2, 24.9, 30.2, 32.4, 34.2, 35.5]
     },
     "bicicircuitos": {
       "ok": true,
@@ -58,12 +65,18 @@
       "nota": "Estacionamientos para bicicletas"
     },
     "bici": {
-      "ok": false,
-      "error": "'length = 7' in coercion to 'logical(1)'"
+      "ok": true,
+      "n": null,
+      "fecha_datos": "2026-12-18",
+      "nota": "Conteo de bicicletas en la ciclovía (hacia Ciudad Vieja y hacia Tres Cruces)"
     },
     "siniestros": {
-      "ok": false,
-      "error": "'length = 7' in coercion to 'logical(1)'"
+      "ok": true,
+      "n": 7802,
+      "fecha_datos": "2022",
+      "nota": "Personas lesionadas en siniestros de tránsito, 2022",
+      "anio": "2022",
+      "fuente": "https://ckan-data.montevideo.gub.uy/dataset/d8b39296-5fcf-4a8e-ac9f-d02a24698b97/resource/f1157e84-9577-4d8f-b2f3-92c1d720ae93/download/siniestros2022.csv"
     },
     "recargas": {
       "ok": true,
