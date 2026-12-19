@@ -179,10 +179,12 @@ const capaDatos = id => Object.values(capasMapa).some(ls => ls.includes(id));
 
 function capaRecorridos(gj) {
   mapa.addSource('recorridos', { type: 'geojson', data: gj });
-  const ancho = ['interpolate', ['linear'], ['zoom'], 10, ['interpolate', ['linear'], ['coalesce', ['get', 'salidas'], 50], 20, 0.5, 300, 1.6],
-    15, ['interpolate', ['linear'], ['coalesce', ['get', 'salidas'], 50], 20, 1.5, 300, 5]];
+  // grosor según salidas por día; la escala por zoom tiene que ser la expresión de más afuera
+  const anchoK = k => ['interpolate', ['linear'], ['zoom'], 10, ['interpolate', ['linear'], ['coalesce', ['get', 'salidas'], 50], 20, 0.5 * k, 300, 1.6 * k],
+    15, ['interpolate', ['linear'], ['coalesce', ['get', 'salidas'], 50], 20, 1.5 * k, 300, 5 * k]];
+  const ancho = anchoK(1);
   mapa.addLayer({ id: 'rec-brillo', type: 'line', source: 'recorridos', layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': INDIGO, 'line-width': ['*', 4, ancho], 'line-blur': 6, 'line-opacity': 0.08 } }, primeraCapaSimbolos());
+    paint: { 'line-color': INDIGO, 'line-width': anchoK(4), 'line-blur': 6, 'line-opacity': 0.08 } }, primeraCapaSimbolos());
   mapa.addLayer({ id: 'rec-linea', type: 'line', source: 'recorridos', layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': ['interpolate', ['linear'], ['coalesce', ['get', 'boletos'], 0], 0, '#4c51bf', 8000, INDIGO, 25000, '#c3dafe'],
       'line-width': ancho, 'line-opacity': 0.42 } }, primeraCapaSimbolos());
@@ -433,10 +435,11 @@ function pintarReloj(forzar = false) {
   if (mapa.getLayer('transito-pt')) {
     const v = ['at', h0, ['get', 'vel']], q = ['coalesce', ['at', h0, ['get', 'veh']], 0];
     const col = ['case', ['==', ['typeof', v], 'number'], ['step', v, VEL.lento, 15, VEL.medio, 25, VEL.fluido, 35, VEL.rapido], VEL.nd];
-    const rad = ['interpolate', ['linear'], ['zoom'], 10, ['interpolate', ['linear'], q, 0, 2.5, 1500, 6], 15, ['interpolate', ['linear'], q, 0, 4, 1500, 12]];
+    const radK = k => ['interpolate', ['linear'], ['zoom'], 10, ['interpolate', ['linear'], q, 0, 2.5 * k, 1500, 6 * k], 15, ['interpolate', ['linear'], q, 0, 4 * k, 1500, 12 * k]];
+    const rad = radK(1);
     mapa.setPaintProperty('transito-pt', 'circle-color', col); mapa.setPaintProperty('transito-pt', 'circle-radius', rad);
     mapa.setPaintProperty('transito-halo', 'circle-color', col);
-    mapa.setPaintProperty('transito-halo', 'circle-radius', ['*', 2.6, rad]);
+    mapa.setPaintProperty('transito-halo', 'circle-radius', radK(2.6));
     if (mapa.getLayer('transito-et')) mapa.setLayoutProperty('transito-et', 'text-field',
       ['case', ['==', ['typeof', v], 'number'], ['concat', ['to-string', v], ' km/h'], '']);
   }
