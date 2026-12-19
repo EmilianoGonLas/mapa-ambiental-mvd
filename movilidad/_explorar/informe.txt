@@ -1,180 +1,641 @@
 =================== paradas
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_uptu_paradas&tipo=gis
-bytes: 417
-/tmp/tmp.qGZmOiDsrU/paradas: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/v_uptu_paradas.zip
+bytes: 726567
+/tmp/tmp.zetKiKzW4P/paradas: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_paradas:
+total 12184
+drwxr-xr-x 2 runner runner     4096 Dec 19 17:06 .
+drwx------ 3 runner runner     4096 Dec 19 17:06 ..
+-rw-r--r-- 1 runner runner 10860713 Dec 19 01:00 v_uptu_paradas.dbf
+-rw-r--r-- 1 runner runner      605 Dec 19 01:00 v_uptu_paradas.prj
+-rw-r--r-- 1 runner runner  1241284 Dec 19 01:00 v_uptu_paradas.shp
+-rw-r--r-- 1 runner runner   354724 Dec 19 01:00 v_uptu_paradas.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_paradas/v_uptu_paradas.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/v_uptu_paradas.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: v_uptu_paradas
+Geometry: Point
+Feature Count: 44328
+Extent: (554417.085483, 6134574.138240) - (591817.366295, 6158037.953099)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+COD_UBIC_P: Real (19.0)
+DESC_LINEA: String (50.0)
+COD_VARIAN: Integer64 (11.0)
+ORDINAL: Integer (6.0)
+CALLE: String (36.0)
+ESQUINA: String (36.0)
+COD_CALLE1: Integer64 (11.0)
+COD_CALLE2: Integer64 (11.0)
+X: Real (32.10)
+Y: Real (32.10)
+-rw-r--r-- 1 runner runner 15055733 Dec 19 17:06 movilidad/_explorar/paradas.geojson
 =================== lsv
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_uptu_lsv&tipo=gis
-bytes: 413
-/tmp/tmp.qGZmOiDsrU/lsv: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/v_uptu_lsv.zip
+bytes: 2753179
+/tmp/tmp.zetKiKzW4P/lsv: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_lsv:
+total 4232
+drwxr-xr-x 2 runner runner    4096 Dec 19 17:06 .
+drwx------ 4 runner runner    4096 Dec 19 17:06 ..
+-rw-r--r-- 1 runner runner  272609 Dec 19 01:44 v_uptu_lsv.dbf
+-rw-r--r-- 1 runner runner     605 Dec 19 01:44 v_uptu_lsv.prj
+-rw-r--r-- 1 runner runner 4036916 Dec 19 01:44 v_uptu_lsv.shp
+-rw-r--r-- 1 runner runner    5988 Dec 19 01:44 v_uptu_lsv.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_lsv/v_uptu_lsv.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/v_uptu_lsv.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: v_uptu_lsv
+Geometry: Line String
+Feature Count: 736
+Extent: (554322.457825, 6134491.083958) - (591822.542178, 6158125.165118)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+GID: Real (19.0)
+COD_LINEA: Integer64 (11.0)
+DESC_LINEA: String (50.0)
+ORDINAL_SU: Integer64 (11.0)
+COD_SUBLIN: Integer64 (11.0)
+DESC_SUBLI: String (255.0)
+COD_VARIAN: Integer64 (11.0)
+DESC_VARIA: String (1.0)
+-rw-r--r-- 1 runner runner 7143383 Dec 19 17:06 movilidad/_explorar/lsv.geojson
 =================== controles
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_uptu_controles&tipo=gis
-bytes: 419
-/tmp/tmp.qGZmOiDsrU/controles: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/v_uptu_controles.zip
+bytes: 97913
+/tmp/tmp.zetKiKzW4P/controles: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_controles:
+total 1768
+drwxr-xr-x 2 runner runner    4096 Dec 19 17:09 .
+drwx------ 5 runner runner    4096 Dec 19 17:09 ..
+-rw-r--r-- 1 runner runner 1579986 Dec 19 09:08 v_uptu_controles.dbf
+-rw-r--r-- 1 runner runner     605 Dec 19 09:08 v_uptu_controles.prj
+-rw-r--r-- 1 runner runner  167008 Dec 19 09:08 v_uptu_controles.shp
+-rw-r--r-- 1 runner runner   47788 Dec 19 09:08 v_uptu_controles.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_controles/v_uptu_controles.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/v_uptu_controles.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: v_uptu_controles
+Geometry: Point
+Feature Count: 5961
+Extent: (554405.736032, 6134594.600031) - (591822.860960, 6158097.015950)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+COD_UBIC_C: Integer64 (11.0)
+DESC_LINEA: String (50.0)
+COD_VARIAN: Integer64 (11.0)
+ORDINAL: Integer (6.0)
+DESC_UBIC_: String (100.0)
+COD_CALLE1: Integer64 (11.0)
+COD_CALLE2: Integer64 (11.0)
+X: Real (32.10)
+Y: Real (32.10)
+-rw-r--r-- 1 runner runner 1873193 Dec 19 17:09 movilidad/_explorar/controles.geojson
 =================== destinos
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_uptu_lsv_destinos&tipo=gis
-bytes: 422
-/tmp/tmp.qGZmOiDsrU/destinos: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/v_uptu_lsv_destinos.zip
+bytes: 4148308
+/tmp/tmp.zetKiKzW4P/destinos: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_destinos:
+total 8420
+drwxr-xr-x 2 runner runner    4096 Dec 19 17:09 .
+drwx------ 6 runner runner    4096 Dec 19 17:09 ..
+-rw-r--r-- 1 runner runner  915803 Dec 19 01:02 v_uptu_lsv_destinos.dbf
+-rw-r--r-- 1 runner runner     605 Dec 19 01:02 v_uptu_lsv_destinos.prj
+-rw-r--r-- 1 runner runner 7677220 Dec 19 01:02 v_uptu_lsv_destinos.shp
+-rw-r--r-- 1 runner runner   12244 Dec 19 01:02 v_uptu_lsv_destinos.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_destinos/v_uptu_lsv_destinos.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/v_uptu_lsv_destinos.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: v_uptu_lsv_destinos
+Geometry: Line String
+Feature Count: 1518
+Extent: (554322.457825, 6134491.083958) - (591822.542178, 6158125.165118)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+GID: Real (19.0)
+COD_LINEA: Integer64 (11.0)
+DESC_LINEA: String (50.0)
+ORDINAL_SU: Integer64 (11.0)
+COD_SUBLIN: Integer64 (11.0)
+DESC_SUBLI: String (255.0)
+COD_VARIAN: Integer64 (11.0)
+DESC_VARIA: String (1.0)
+COD_VAR_01: Integer64 (11.0)
+COD_ORIGEN: Integer64 (11.0)
+DESC_ORIGE: String (100.0)
+COD_DESTIN: Integer64 (11.0)
+DESC_DESTI: String (100.0)
+-rw-r--r-- 1 runner runner 13794628 Dec 19 17:09 movilidad/_explorar/destinos.geojson
 =================== circulares
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_uptu_variantes_circulares&tipo=gis
-bytes: 430
-/tmp/tmp.qGZmOiDsrU/circulares: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/v_uptu_variantes_circulares.zip
+bytes: 421176
+/tmp/tmp.zetKiKzW4P/circulares: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_circulares:
+total 952
+drwxr-xr-x 2 runner runner   4096 Dec 19 17:09 .
+drwx------ 7 runner runner   4096 Dec 19 17:09 ..
+-rw-r--r-- 1 runner runner  52413 Dec 19 13:00 v_uptu_variantes_circulares.dbf
+-rw-r--r-- 1 runner runner    605 Dec 19 13:00 v_uptu_variantes_circulares.prj
+-rw-r--r-- 1 runner runner 904996 Dec 19 13:00 v_uptu_variantes_circulares.shp
+-rw-r--r-- 1 runner runner    900 Dec 19 13:00 v_uptu_variantes_circulares.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_circulares/v_uptu_variantes_circulares.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/v_uptu_variantes_circulares.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: v_uptu_variantes_circulares
+Geometry: Line String
+Feature Count: 100
+Extent: (562357.877137, 6134557.768000) - (589500.451672, 6157435.247514)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+GID: Real (19.0)
+COD_CIRCUL: Integer64 (11.0)
+COD_CIR_01: Integer64 (11.0)
+COD_LINEA_: Integer64 (11.0)
+DESC_LINEA: String (50.0)
+COD_LIN_01: Integer64 (11.0)
+DESC_LI_01: String (50.0)
+COD_VARIAN: Integer64 (11.0)
+COD_VAR_01: Integer64 (11.0)
+COD_ORIGEN: Integer64 (11.0)
+DESC_ORIGE: String (100.0)
+COD_INTERM: Integer64 (11.0)
+DESC_INTER: String (100.0)
+COD_DESTIN: Integer64 (11.0)
+DESC_DESTI: String (100.0)
+-rw-r--r-- 1 runner runner 1603930 Dec 19 17:09 movilidad/_explorar/circulares.geojson
 =================== nomaximal
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=uptu_variante_no_maximal&tipo=gis
-bytes: 427
-/tmp/tmp.qGZmOiDsrU/nomaximal: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/uptu_variante_no_maximal.zip
+bytes: 1391173
+/tmp/tmp.zetKiKzW4P/nomaximal: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_nomaximal:
+total 4184
+drwxr-xr-x 2 runner runner    4096 Dec 19 17:10 .
+drwx------ 8 runner runner    4096 Dec 19 17:10 ..
+-rw-r--r-- 1 runner runner  599356 Dec 19 04:34 uptu_variante_no_maximal.dbf
+-rw-r--r-- 1 runner runner     605 Dec 19 04:34 uptu_variante_no_maximal.prj
+-rw-r--r-- 1 runner runner 3658316 Dec 19 04:34 uptu_variante_no_maximal.shp
+-rw-r--r-- 1 runner runner    6396 Dec 19 04:34 uptu_variante_no_maximal.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_nomaximal/uptu_variante_no_maximal.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/uptu_variante_no_maximal.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: uptu_variante_no_maximal
+Geometry: Line String
+Feature Count: 787
+Extent: (555656.736761, 6134557.768000) - (591821.806000, 6158125.165000)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+GID: Real (19.0)
+COD_VARIAN: Integer64 (11.0)
+COD_VAR_01: Integer64 (11.0)
+DESC_VARIA: String (1.0)
+COD_UBIC_P: Real (19.0)
+COD_UBI_01: Real (19.0)
+ORDINAL_OR: Integer64 (11.0)
+ORDINAL_DE: Integer64 (11.0)
+UCREA: String (250.0)
+FCREA: String (29.0)
+UACT: String (250.0)
+FACT: String (29.0)
+IDAUDITORI: String (100.0)
+-rw-r--r-- 1 runner runner 6585414 Dec 19 17:10 movilidad/_explorar/nomaximal.geojson
 =================== bicicircuitos
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_bi_bicicircuitos&tipo=gis
-bytes: 421
-/tmp/tmp.qGZmOiDsrU/bicicircuitos: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/v_bi_bicicircuitos.zip
+bytes: 19023
+/tmp/tmp.zetKiKzW4P/bicicircuitos: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_bicicircuitos:
+total 64
+drwxr-xr-x 2 runner runner  4096 Dec 19 17:10 .
+drwx------ 9 runner runner  4096 Dec 19 17:10 ..
+-rw-r--r-- 1 runner runner 12015 Dec 19 04:15 v_bi_bicicircuitos.dbf
+-rw-r--r-- 1 runner runner   605 Dec 19 04:15 v_bi_bicicircuitos.prj
+-rw-r--r-- 1 runner runner 36684 Dec 19 04:15 v_bi_bicicircuitos.shp
+-rw-r--r-- 1 runner runner  2364 Dec 19 04:15 v_bi_bicicircuitos.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_bicicircuitos/v_bi_bicicircuitos.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/v_bi_bicicircuitos.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: v_bi_bicicircuitos
+Geometry: Line String
+Feature Count: 283
+Extent: (559073.501767, 6134477.962906) - (587026.467494, 6150876.018494)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+GID: Real (19.0)
+TIPO: Integer64 (11.0)
+ACTIVO: Integer64 (11.0)
+-rw-r--r-- 1 runner runner 75631 Dec 19 17:10 movilidad/_explorar/bicicircuitos.geojson
 =================== bicicletarios
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_tab=v_bi_bicicletarios&tipo=gis
-bytes: 421
-/tmp/tmp.qGZmOiDsrU/bicicletarios: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/v_bi_bicicletarios.zip
+bytes: 9851
+/tmp/tmp.zetKiKzW4P/bicicletarios: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_bicicletarios:
+total 136
+drwxr-xr-x  2 runner runner   4096 Dec 19 17:10 .
+drwx------ 10 runner runner   4096 Dec 19 17:10 ..
+-rw-r--r--  1 runner runner 112141 Dec 19 13:58 v_bi_bicicletarios.dbf
+-rw-r--r--  1 runner runner    605 Dec 19 13:58 v_bi_bicicletarios.prj
+-rw-r--r--  1 runner runner   5588 Dec 19 13:58 v_bi_bicicletarios.shp
+-rw-r--r--  1 runner runner   1668 Dec 19 13:58 v_bi_bicicletarios.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_bicicletarios/v_bi_bicicletarios.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/v_bi_bicicletarios.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: v_bi_bicicletarios
+Geometry: Point
+Feature Count: 196
+Extent: (566239.602751, 6135286.549614) - (585816.126514, 6149016.821332)
+Layer SRS WKT:
+PROJCRS["WGS 84 / UTM zone 21S",
+    BASEGEOGCRS["WGS 84",
+        DATUM["World Geodetic System 1984",
+            ELLIPSOID["WGS 84",6378137,298.257223563,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4326]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    ID["EPSG",32721]]
+Data axis to CRS axis mapping: 1,2
+GID: Real (19.0)
+CANTIDAD: Integer64 (11.0)
+OBSERVACIO: String (250.0)
+NOMBRE_UBI: String (250.0)
+ACTIVO: String (20.0)
+UBIC_BICIC: String (20.0)
+-rw-r--r-- 1 runner runner 61714 Dec 19 17:10 movilidad/_explorar/bicicletarios.geojson
 =================== cargas
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_shp=/inetpub/wwwroot/sit/mapserv/data/tran_cargas&tipo=shp
-bytes: 414
-/tmp/tmp.qGZmOiDsrU/cargas: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/tran_cargas.zip
+bytes: 55637
+/tmp/tmp.zetKiKzW4P/cargas: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_cargas:
+total 96
+drwxr-xr-x  2 runner runner  4096 Dec 19 17:11 .
+drwx------ 11 runner runner  4096 Dec 19 17:11 ..
+-rw-r--r--  1 runner runner   253 May 22  2014 tran_cargas.dbf
+-rw-r--r--  1 runner runner   418 May 22  2014 tran_cargas.prj
+-rw-r--r--  1 runner runner 74388 May 22  2014 tran_cargas.shp
+-rw-r--r--  1 runner runner   132 May 22  2014 tran_cargas.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_cargas/tran_cargas.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/tran_cargas.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
+Layer name: tran_cargas
+Metadata:
+  DBF_DATE_LAST_UPDATE=1912-05-28
+Geometry: Polygon
+Feature Count: 4
+Extent: (552005.730283, 6134498.537974) - (588842.077233, 6159796.146134)
+Layer SRS WKT:
+PROJCRS["SIRGAS 2000 / UTM zone 21S",
+    BASEGEOGCRS["SIRGAS 2000",
+        DATUM["Sistema de Referencia Geocentrico para las AmericaS 2000",
+            ELLIPSOID["GRS 1980",6378137,298.257222101,
+                LENGTHUNIT["metre",1]]],
+        PRIMEM["Greenwich",0,
+            ANGLEUNIT["degree",0.0174532925199433]],
+        ID["EPSG",4674]],
+    CONVERSION["UTM zone 21S",
+        METHOD["Transverse Mercator",
+            ID["EPSG",9807]],
+        PARAMETER["Latitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8801]],
+        PARAMETER["Longitude of natural origin",-57,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["Scale factor at natural origin",0.9996,
+            SCALEUNIT["unity",1],
+            ID["EPSG",8805]],
+        PARAMETER["False easting",500000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",10000000,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1]],
+    USAGE[
+        SCOPE["Engineering survey, topographic mapping."],
+        AREA["Brazil - between 60¬∞W and 54¬∞W, northern and southern hemispheres. In remainder of South America - between 60¬∞W and 54¬∞W, southern hemisphere, onshore and offshore."],
+        BBOX[-44.82,-60,4.51,-54]],
+    ID["EPSG",31981]]
+Data axis to CRS axis mapping: 1,2
+ZONA_RES: String (30.0)
+RES: String (8.0)
+-rw-r--r-- 1 runner runner 129107 Dec 19 17:11 movilidad/_explorar/cargas.geojson
 =================== jerarquia
 https://intgis.montevideo.gub.uy/sit/php/common/datos/generar_zip2.php?nom_shp=/inetpub/wwwroot/sit/mapserv/data/2_jerarq_vial&tipo=shp
-bytes: 416
-/tmp/tmp.qGZmOiDsrU/jerarquia: HTML document, ASCII text, with CRLF line terminators
-l√≠neas: 16
+segundo paso: /sit/tmp/2_jerarq_vial.zip
+bytes: 85956
+/tmp/tmp.zetKiKzW4P/jerarquia: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_jerarquia:
+total 636
+drwxr-xr-x  2 runner runner   4096 Dec 19 17:14 .
+drwx------ 12 runner runner   4096 Dec 19 17:14 ..
+-rw-r--r--  1 runner runner 372201 May 22  2014 2_jerarq_vial.dbf
+-rw-r--r--  1 runner runner 244812 May 22  2014 2_jerarq_vial.shp
+-rw-r--r--  1 runner runner  21516 May 22  2014 2_jerarq_vial.shx
+INFO: Open of `/tmp/tmp.zetKiKzW4P/x_jerarquia/2_jerarq_vial.shp'
+      using driver `ESRI Shapefile' successful.
 
-<!-- Generador de archivos descargables -->
-
-Por favor aguarde mientras se procesan los datos...<b>Listo</b><br><body onload='cargar()'>Descargando...<form name=formito action = '/sit/tmp/2_jerarq_vial.zip'></form>
-<script language = "javascript">
-	function cerrar()
-	{
-		window.close();
-=================== desc_uptu
-https://www.montevideo.gub.uy/sites/default/files/datos_abiertos/descripcion_uptu_0.txt
-bytes: 690
-/tmp/tmp.qGZmOiDsrU/desc_uptu: HTML document, ASCII text, with very long lines (690), with no line terminators
-l√≠neas: 0
-<!DOCTYPE html><html><head><title>404 Not Found</title><script type="text/javascript" src="/ruxitagentjs_ICA7NVfqrux_10351261123132658.js" data-dtconfig="rid=RID_582466896|rpid=257608008|domain=montevideo.gub.uy|reportUrl=/rb_fe44a762-8d35-4f53-8a74-f97581dd719b|app=c2ebc76d83c4c3e3|srtbv=4|owasp=1|featureHash=ICA7NVfqrux|srsr=10000|rdnt=1|uxrgce=1|cuc=73unx5wh|mel=100000|expw=1|dpvc=1|lastModification=1797692386627|tp=500,50,0|srbbv=3|agentUri=/ruxitagentjs_ICA7NVfqrux_10351261123132658.js"></s
-=================== pasada_desc
-https://datos-abiertos.montevideo.gub.uy/uptu_pasada_variante.txt
-bytes: 1888
-/tmp/tmp.qGZmOiDsrU/pasada_desc: Unicode text, UTF-8 text
-l√≠neas: 36
-Horarios de √≥mnibus urbanos (por parada) - Sistema de Transporte Metropolitano
-
-Descripci√≥n 
------------
-
-Este juego de datos contiene los horarios de √≥mnibus del transporte colectivo
-urbano de Montevideo para cada una de las paradas. Estos son los horarios
-te√≥ricos estimados en los que pasar√° una determinada linea de √≥mnibus por una
-=================== pasada
-https://datos-abiertos.montevideo.gub.uy/uptu_pasada_variante.zip
-bytes: 10598536
-/tmp/tmp.qGZmOiDsrU/pasada: Zip archive data, at least v2.0 to extract, compression method=deflate
-/tmp/tmp.qGZmOiDsrU/x_pasada:
-total 59572
-drwxr-xr-x 2 runner runner     4096 Dec 19 16:59 .
-drwx------ 3 runner runner     4096 Dec 19 16:59 ..
--rw-rw-r-- 1 runner runner 60989602 Dec 19 07:06 uptu_pasada_variante.csv
---- /tmp/tmp.qGZmOiDsrU/x_pasada/uptu_pasada_variante.csv (2255825 l√≠neas)
-tipo_dia;cod_variante;frecuencia;cod_ubic_parada;ordinal;hora;dia_anterior
-1;9354;8120;2061;1;813;N
-1;9354;8120;4850;2;813;N
-1;9354;8120;3382;3;814;N
-1;9354;8120;3383;4;815;N
-1;9354;8120;4478;5;816;N
-1;9354;8120;3372;6;817;N
-1;9354;8120;3373;7;817;N
+Layer name: 2_jerarq_vial
+Metadata:
+  DBF_DATE_LAST_UPDATE=2009-06-15
+Geometry: Line String
+Feature Count: 2677
+Extent: (551969.274241, 6134469.126486) - (591544.891666, 6160034.213763)
+Layer SRS WKT:
+(unknown)
+TIPO_VIA: String (10.0)
+LAYER: String (128.0)
+ERROR 1: Can't transform coordinates, source layer has no
+coordinate system.  Use -s_srs to set one.
+ERROR 1: Terminating translation prematurely after failed
+translation of layer 2_jerarq_vial (use -skipfailures to skip errors)
+-rw-r--r-- 1 runner runner 161 Dec 19 17:14 movilidad/_explorar/jerarquia.geojson
 =================== recargas
 https://datos-abiertos.montevideo.gub.uy/Locales_recargas_stm.zip
 bytes: 121392
-/tmp/tmp.qGZmOiDsrU/recargas: Zip archive data, at least v2.0 to extract, compression method=deflate
-/tmp/tmp.qGZmOiDsrU/x_recargas:
+/tmp/tmp.zetKiKzW4P/recargas: Zip archive data, at least v2.0 to extract, compression method=deflate
+/tmp/tmp.zetKiKzW4P/x_recargas:
 total 424
-drwxr-xr-x 2 runner runner   4096 Dec 19 16:59 .
-drwx------ 4 runner runner   4096 Dec 19 16:59 ..
--rw-r--r-- 1 runner runner 423708 Dec 19 07:06 locales_recargas_stm.csv
---- /tmp/tmp.qGZmOiDsrU/x_recargas/locales_recargas_stm.csv (3026 l√≠neas)
+drwxr-xr-x  2 runner runner   4096 Dec 19 17:14 .
+drwx------ 13 runner runner   4096 Dec 19 17:14 ..
+-rw-r--r--  1 runner runner 423708 Dec 19 07:06 locales_recargas_stm.csv
+--- /tmp/tmp.zetKiKzW4P/x_recargas/locales_recargas_stm.csv (3026 l√≠neas)
 NOMBRE;DIRECCION;TELEFONOS;HORARIOS;TIPO_SERVICIO;X;Y
 PUNTA CARRETAS SHOPPING - CUTCSA;Ellauri 350  Local B-1;2 710 92 03;LUNES A DOMINGO 1000 A 2100 HS.   FERIADOS  1115 A 1745 HS.;Atenci√≥n Integral STM;576756.691436637;6135116.13864084
 TERMINAL COLON  - CUTCSA;Garz√≥n 2084 - Locales 1.2.4 Y 5;2320 7551 int. 130;LUNES A VIERNES DE 0800 A 2000 HS. SABADOS  DE 0715 A 1400 HS. DOMINGOS Y FERIADOS CERRADO;Atenci√≥n Integral STM;571086.247107143;6149003.94607273
@@ -183,201 +644,4 @@ MONTEVIDEO SHOPPING - CUTCSA;Av Dr Luis Alberto De Herrera 1290, Local Ss7;2 622
 TERMINAL RIO BRANCO - ;Galicia 935 - Local 25;2 902 93 23;LUNES A VIERNES DE 0900 A 1900 HS.  S√ÅBADO DE 1015 A 1345 HS. DOMINGOS Y FERIADOS CERRADO;Atenci√≥n Integral STM;573369.570951527;6137690.60909969
 HALL ANEXO IM - CUTCSA;Soriano 1426 Esq. Santiago De Chile ;094 030 886;LUNES A VIERNES DE 0900 A 1700 HS. SABADO DE 0815 A 1145 HS. DOMINGOS Y FERIADOS CERRADO;Atenci√≥n Integral STM;574470.110804367;6136920.31416235
 NUEVO CENTRO SHOPPING - CUTCSA;Av Dr Luis Alberto De Herrera 3365 Esq. Marne - Nivel 3 - Local 336;22013244;LUNES A DOMINGOS DE 1000 A 2200 HS.  FERIADOS 1115 A 1745 HS.;Atenci√≥n Integral STM;575964.888586993;6141196.86813947
-=================== recargas_desc
-https://datos-abiertos.montevideo.gub.uy/Locales_recargas_stm.txt
-bytes: 1009
-/tmp/tmp.qGZmOiDsrU/recargas_desc: Unicode text, UTF-8 text, with CRLF line terminators
-l√≠neas: 23
-
- Estructura de: Locales de recarga STM
- 
- Campo                      Tipo            Observaciones
- -------------------------- --------------- ------------------------------------------------------------------------
- nombre                     Texto           Nombre del local
- direccion                  Texto           Direcci√≥n del local
- telefonos                  Texto           Tel√©fono de contacto
-=================== vel_meta
-https://ckan-data.montevideo.gub.uy/dataset/d1f03efc-cf65-40cb-9426-9f5f63798648/resource/38897a33-bb8a-476d-80cd-2ec658da2917/download/metadata.txt
-bytes: 1360
-/tmp/tmp.qGZmOiDsrU/vel_meta: Unicode text, UTF-8 text, with CRLF line terminators
-l√≠neas: 23
-El archivo en formato csv contiene un registro con datos de la medici√≥n del sensor cada 5 minutos. 
-
------------------------------------------------------------------------------------
-id_detector: Entero : es el id de la c√°mara que est√° monitoerando un determinado carril donde realiza el an√°lisis de im√°gen para detectar la presencia de un veh√≠culo
-
-id_carril: Entero: es el numero del carril que se est√° monitoreando (de 1 a ?) donde 1 es el carril de m√°s a la ??izquierda??
-
-fecha: AAAA-MM-DD : D√≠a en que se toma la muestra
-=================== vel_2026_11
-https://ckan-data.montevideo.gub.uy/dataset/d1f03efc-cf65-40cb-9426-9f5f63798648/resource/d96cd756-7d24-4c0c-ba1f-35e8d6163bbf/download/velocidad_promedio_noviembre_2026.zip
-bytes: 114547200
-/tmp/tmp.qGZmOiDsrU/vel_2026_11: Zip archive data, at least v2.0 to extract, compression method=deflate
-/tmp/tmp.qGZmOiDsrU/x_vel_2026_11:
-total 728992
-drwxr-xr-x 2 runner runner      4096 Dec 19 16:59 .
-drwx------ 5 runner runner      4096 Dec 19 16:59 ..
--rw-r--r-- 1 runner runner 746477171 Dec  1 09:59 Velocidad_promedio_Noviembre_2026.csv
---- /tmp/tmp.qGZmOiDsrU/x_vel_2026_11/Velocidad_promedio_Noviembre_2026.csv (8557432 l√≠neas)
-cod_detector,id_carril,fecha,hora,dsc_avenida,dsc_int_anterior,dsc_int_siguiente,latitud,longitud,velocidad
-1201401,1,2026-11-01,23:55:00,Burgues,Bv Batlle y Ordonez ,Santa Ana,-34.852996,-56.181451,45
-1701402,1,2026-11-01,23:55:00,Millan,Bell,Molinos de Raffo,-34.890561,-56.220631,
-1701403,2,2026-11-01,23:55:00,Millan,Bell,Molinos de Raffo,-34.890561,-56.220631,
-2101101,1,2026-11-01,23:55:00,Colonia,Rondeau,Paraguay,-34.904976,-56.192129,49
-2101102,2,2026-11-01,23:55:00,Colonia,Rondeau,Paraguay,-34.904976,-56.192129,30
-2111101,1,2026-11-01,23:55:00,Galicia,JH y O,Paraguay,-34.90037,-56.19349,50
-2111102,2,2026-11-01,23:55:00,Galicia,JH y O,Paraguay,-34.90037,-56.19349,51
-=================== conteo_meta
-https://ckan-data.montevideo.gub.uy/dataset/a2b2243b-358f-4f03-b7bc-0a32c25ed10c/resource/e52cacfd-9817-427c-a240-3cfd374534ce/download/metadata_conteo.txt
-bytes: 1526
-/tmp/tmp.qGZmOiDsrU/conteo_meta: Unicode text, UTF-8 text
-l√≠neas: 26
-El archivo en formato csv contiene un registro con datos de la medici√≥n del sensor cada 5 minutos. Los datos de conteo son el acumulado o promedio seg√∫n corresponda en los √∫ltimos 5 minutos a la fecha y hora indicados en el registro.
-
------------------------------------------------------------------------------------
-id_detector: Entero : es el id de la c√°mara que est√° monitoerando un determinado carril donde realiza el an√°lisis de im√°gen para detectar la presencia de un veh√≠culo
-
-id_carril: Entero: es el numero del carril que se est√° monitoreando (de 1 a ?) donde 1 es el carril de m√°s a la ??izquierda??
-
-fecha: AAAA-MM-DD : D√≠a en que se toma la muestra
-=================== conteo_2026_11
-https://ckan-data.montevideo.gub.uy/dataset/a2b2243b-358f-4f03-b7bc-0a32c25ed10c/resource/41cec958-71f1-42e9-8066-cebc3f32dd2b/download/conteo_noviembre_2026.zip
-bytes: 114333415
-/tmp/tmp.qGZmOiDsrU/conteo_2026_11: Zip archive data, at least v2.0 to extract, compression method=deflate
-/tmp/tmp.qGZmOiDsrU/x_conteo_2026_11:
-total 728796
-drwxr-xr-x 2 runner runner      4096 Dec 19 16:59 .
-drwx------ 6 runner runner      4096 Dec 19 16:59 ..
--rw-r--r-- 1 runner runner 746277293 Dec  1 10:09 Conteo_Noviembre_2026.csv
---- /tmp/tmp.qGZmOiDsrU/x_conteo_2026_11/Conteo_Noviembre_2026.csv (8557432 l√≠neas)
-cod_detector,id_carril,fecha,hora,dsc_avenida,dsc_int_anterior,dsc_int_siguiente,latitud,longitud,volumen_hora
-1201401,1,2026-11-01,23:55:00,Burgues,Bv Batlle y Ordonez ,Santa Ana,-34.852996,-56.181451,4
-1701402,1,2026-11-01,23:55:00,Millan,Bell,Molinos de Raffo,-34.890561,-56.220631,0
-1701403,2,2026-11-01,23:55:00,Millan,Bell,Molinos de Raffo,-34.890561,-56.220631,0
-2101101,1,2026-11-01,23:55:00,Colonia,Rondeau,Paraguay,-34.904976,-56.192129,6
-2101102,2,2026-11-01,23:55:00,Colonia,Rondeau,Paraguay,-34.904976,-56.192129,5
-2111101,1,2026-11-01,23:55:00,Galicia,JH y O,Paraguay,-34.90037,-56.19349,10
-2111102,2,2026-11-01,23:55:00,Galicia,JH y O,Paraguay,-34.90037,-56.19349,13
-=================== sensores
-https://ckan-data.montevideo.gub.uy/dataset/159475cc-6584-48d3-961c-b6fa71e14cba/resource/17e9f10c-8d5e-4984-82ce-d19531b1acdb/download/detector_latitud_longitud.csv
-bytes: 14800
-/tmp/tmp.qGZmOiDsrU/sensores: Unicode text, UTF-8 (with BOM) text, with CRLF line terminators
-l√≠neas: 267
-Ôªødsc_avenida;dsc_int_anterior;dsc_int_siguiente;latitud;longitud
-18 de Julio;8 de Octubre;Bv Artigas;-34.897926;-56.165434
-18 de Julio;Andes;Convencion;-34.906393;-56.197508
-20 de Febrero;Cno Carrasco;8 de Octubre;-34.867070;-56.134340
-21 de Setiembre;Bv Espana;Bv Artigas;-34.912363;-56.164099
-21 de Setiembre;Sarmiento;Bv Artigas;-34.913284;-56.162377
-26 de Marzo;Bonavita;Tezanos;-34.905258;-56.134153
-26 de Marzo;L A de Herrera;Bonavita;-34.905612;-56.135593
-=================== radares_2026_11
-https://ckan-data.montevideo.gub.uy/dataset/159475cc-6584-48d3-961c-b6fa71e14cba/resource/5dec765c-529e-45aa-8bd7-1fbb9797f432/download/ubicacion_de_radares_noviembre_2026.csv
-bytes: 28407
-/tmp/tmp.qGZmOiDsrU/radares_2026_11: CSV Unicode text, UTF-8 text
-l√≠neas: 514
-dsc_avenida,dsc_int_anterior,dsc_int_siguiente,latitud,longitud
-18 de Julio,8 de Octubre,Bv Artigas,-34.897992,-56.165767
-18 de Julio,8 de Octubre,Bv Artigas_NV,-34.897914,-56.16558
-18 de Julio,Acevedo Diaz ,8 de Octubre,-34.898361,-56.166667
-18 de Julio,Andes,Convencion,-34.90641,-56.198044
-18 de Julio,Arenal Grande,Fernandez Crespo,-34.901274,-56.174566
-18 de Julio,Bv Artigas,8 de Octubre,-34.897536,-56.164852
-18 de Julio,Bv Artigas,8 de Octubre,-34.897525,-56.164902
-=================== cicl_2026
-https://ckan-data.montevideo.gub.uy/dataset/15a3de29-2353-4d5f-9bae-e1617fa9e974/resource/cbf468d7-90f9-4037-bfa9-313dbceaf8ac/download/conteo_ciclovia_2026.csv
-bytes: 160111
-/tmp/tmp.qGZmOiDsrU/cicl_2026: CSV ASCII text
-l√≠neas: 8123
-fecha,hora,hacia_ciudad_vieja,hacia_tres_cruces
-2026-01-01,0,1,1
-2026-01-01,1,4,4
-2026-01-01,2,15,11
-2026-01-01,3,1,4
-2026-01-01,4,0,3
-2026-01-01,5,12,13
-2026-01-01,6,10,5
-=================== sin_meta
-https://ckan-data.montevideo.gub.uy/dataset/d8b39296-5fcf-4a8e-ac9f-d02a24698b97/resource/e26fc1e0-63d7-4d94-9321-31a2e0080c37/download/metadata-siniestros.txt
-bytes: 2486
-/tmp/tmp.qGZmOiDsrU/sin_meta: Unicode text, UTF-8 text, with CRLF line terminators
-l√≠neas: 41
-El archivo en formato csv contiene los datos anuales de personas lesionadas en siniestros de tr√°nsito en Montevideo.
-
------------------------------------------------------------------------------------
-
-Fecha (DD-MM-AAAA) : D√≠a en que ocurre el siniestro de tr√°nsito
-
-Edad (integer) : Edad de la persona lesionada.
-
-=================== sens_meta
-https://ckan-data.montevideo.gub.uy/dataset/159475cc-6584-48d3-961c-b6fa71e14cba/resource/5c7c6c13-ccff-4738-8e7a-d9de4ad22740/download/metadata_ubicaciones_puntos
-bytes: 722
-/tmp/tmp.qGZmOiDsrU/sens_meta: Unicode text, UTF-8 text, with CRLF line terminators
-l√≠neas: 17
-Metadatos de capa de puntos de ubicaci√≥n de camaras de conteo
-Se ubican en avenidas indic√°ndose adem√°s de las coordenadas, la cuadra o tramo que los contienen.
-
-dsc_avenida: nombre de la avenida donde se encuentra el sensor o camara y en donde se mide el tr√°nsito.
-dsc_int_anterior: nombre de la v√≠a que forma el cruce desde donde vienen los veh√≠culos.
-dsc_int_siguiente: nombre de la v√≠a que forma el cruce donde est√° el sensor, 
-en general el mismo se encuentra un poco antes de esta v√≠a. 
-El sentido de circulaci√≥n ser√° desde el cruce con dsc_int_anterior hacia el cruce con dsc_int_siguiente.	
-=================== bici_desc
-https://ckan-data.montevideo.gub.uy/dataset/d8b30b0f-50c9-4d0c-aa06-a16e3a1c65c0/resource/cf645354-a4a5-406d-9d31-51fe1a524a7e/download/descripcion-de-campos.txt
-bytes: 1894
-/tmp/tmp.qGZmOiDsrU/bici_desc: Unicode text, UTF-8 text, with CRLF line terminators
-l√≠neas: 34
-Responsable de la Informaci√≥n
------------------------------
-Unidad Ejecutiva del Plan de Movilidad Urbana ‚Äì Depto. Movilidad
-http://www.montevideo.gub.uy/institucional/dependencias/unidad-ejecutiva-del-plan-de-movilidad-urbana
-
-Fuente de la Informaci√≥n
-------------------------
-https://montevideo.gub.uy/mapa-montevideo-en-bici
-=================== siniestros
-https://ckan-data.montevideo.gub.uy/dataset/d8b39296-5fcf-4a8e-ac9f-d02a24698b97/resource/f1157e84-9577-4d8f-b2f3-92c1d720ae93/download/siniestros2022.csv
-bytes: 1612678
-/tmp/tmp.qGZmOiDsrU/siniestros: CSV Unicode text, UTF-8 text
-l√≠neas: 7803
-Fecha, Edad, Rol, Calle, Zona, Tipo de resultado, Tipo de siniestro, Usa cinturIÔøΩn, Usa casco, DIÔøΩa de la semana, Sexo, Hora, Departamento, Localidad, Novedad, Tipo de Vehiculo, fixed, X, Y 
-01/01/2022,37, PASAJERO, CAMINO CARMELO COLMAN, URBANA    , HERIDO LEVE, COLISION ENTRE VEHIÔøΩCULOS, SIN DATOS, SIN DATOS, SIÔøΩBADO, MASCULINO,8, MONTEVIDEO, MONTEVIDEO,14067171, AUTO,1,572280,6148440
-01/01/2022,45, CONDUCTOR, CAMINO CARMELO COLMAN, URBANA    , HERIDO LEVE, COLISION ENTRE VEHIÔøΩCULOS, SIN DATOS, SIN DATOS, SIÔøΩBADO, MASCULINO,8, MONTEVIDEO, MONTEVIDEO,14067171, AUTO,1,572280,6148440
-01/01/2022,69, CONDUCTOR, BOULEVARD JOSE BATLLE Y ORDOÔøΩEZ, URBANA    , HERIDO LEVE, CAIÔøΩDA, SIN DATOS, USA CASCO, SIÔøΩBADO, MASCULINO,16, MONTEVIDEO, MONTEVIDEO,14068548, MOTO,1,571120,6145960
-01/01/2022,31, CONDUCTOR, SIN DATOS, URBANA    , HERIDO LEVE, COLISION ENTRE VEHIÔøΩCULOS, SIN DATOS, SIN DATOS, SIÔøΩBADO, MASCULINO,23, MONTEVIDEO, SIN DATOS,14069875, AUTO,1,581650,6149845
-01/01/2022,19, CONDUCTOR, JOANICO, URBANA    , HERIDO LEVE, COLISION ENTRE VEHIÔøΩCULOS, SIN DATOS, NO USA CASCO, SIÔøΩBADO, MASCULINO,5, MONTEVIDEO, MONTEVIDEO,14066691, MOTO,1,577450,6139860
-01/01/2022,29, CONDUCTOR, JOANICO, URBANA    , HERIDO LEVE, COLISION ENTRE VEHIÔøΩCULOS, SIN DATOS, USA CASCO, SIÔøΩBADO, MASCULINO,5, MONTEVIDEO, MONTEVIDEO,14066691, MOTO,1,577450,6139860
-01/01/2022,39, CONDUCTOR, ASTELAR, URBANA    , HERIDO LEVE, COLISION ENTRE VEHIÔøΩCULOS, SIN DATOS, USA CASCO, SIÔøΩBADO, FEMENINO,19, MONTEVIDEO, MONTEVIDEO,14068985, MOTO,1,579040,6149800
-=================== viajes_desc
-https://ckan-data.montevideo.gub.uy/dataset/1205fc5c-b1b5-4478-b43e-c7411949ff15/resource/83bc8b63-553e-4cc4-9061-d4a9b1e04f56/download/descripcion_de_los_atributos-1.ods
-bytes: 15502
-/tmp/tmp.qGZmOiDsrU/viajes_desc: OpenDocument Spreadsheet
-l√≠neas: 58
-PK    ßtñQÖl9ä.   .      mimetypeapplication/vnd.oasis.opendocument.spreadsheetPK    ßtñQ               Configurations2/progressbar/PK    ßtñQ               Configurations2/menubar/PK    ßtñQ               Configurations2/popupmenu/PK    ßtñQ               Configurations2/statusbar/PK    ßtñQ               Configurations2/toolbar/PK    ßtñQ               Configurations2/accelerator/PK    ßtñQ               Configurations2/images/Bitmaps/PK    ßtñQ     
-a∂RΩá∂ ëÅ@ç	L ÑtÉ∫NK≈3ñÛQ9¡°Ì‚«`Ω”É¢<`+éœÿﬁà¶Â^‡Ω∞Ó\Éﬂ|ïhzÓczu”≈Òﬂ#î`ú2ÓOÍª;yˇÁ˛.œˇ‚Ø¥vDl@Œ£g˙êÁ¥ÚUGØPK¥˜h“  É  PK  ßtñQ            
-   styles.xmlÌ\Îr€∏˛ﬂß–(ÌN2Sä≈±§µÂi∑›¶3OfìLgy`§∞K ≤ÏºMü•/÷.^DQ¥,«ë=∂	|Á√¡i‚‚Í>GwòqB√À±91∆#⁄‘!°w9˛Ú˘gm6æZ˛ÈÇ∫.±Ò¬°ˆ:¿°–∏x1A„ê/,–ÂxÕ¬EúEàÃ¬^–áiìE.ªP›ƒ◊±‚Æ≠3
-ÌÜ6][KYW©{J/«+!¢ÖÆÀq <›2å∑z|ùJª¥kW˜‹◊\™Ÿ4àê ∑~…Ê{üÑd›n6õ…f™∫4ÁÛπÆj≥·Ÿô\¥fæírl˚Xv∆usbÍ©¨ÚIWïp—(ÅÔE◊∆R∂ÏÑ©”›	SßÿñﬂyùmæÛµWàu∂^	[≥H¥ê‡Lg8¢Ld@°€Ó0+·b_·:∏≈¨3XH†äßÄ≥õV“nòƒÌVq˘v>ªOE∞… ¿˘T‘Q˙ÛØ∫¨”$eÙÑÌSoÆ+°L?ÿòîyY$rÈ:î z%÷‚˚3"´êØö-J∂cG´¶°KôTﬁß=LHBVAC—è9é_á@0’aÆ¥;Ç7Ø≤D∞üN∂Ãﬁ⁄é)’Æë∏@£E°u—Ä âUC(öÈ†R˝¯KY–ï"R∂4’mF¢Œ”4ñ.˘ãPô:Hh¯N∆ƒ, ÆDPmeem*1Ã%hB-Ç›Ã+∂âçL\QXL≠Ò2]9]
-´¶ãl¨9ÿˆ˘Ú"û÷YÒ(æñ=^éB>πed<Çàóäƒ(÷õÀ:Õ√!8¶:ﬂŒ«z{øC ¯—'ÚöÆ~@Â?n…≈Ö∫/JDDÿ@≤;ƒàö”ªL[€ƒA;Ã e∫òÙ¿±È±Â‘£ﬂ–{\Áôÿå-π¡l”õhîî«˘X:ªhÌ'YZ™9±SÖUÕ∆æ?N≈#ƒê«P¥“"àò	©]\“†ÖFöC∏@°Ã‘Lkr9`2≤W*C®Ê“ÖèBoç<®≈qÅAT0∞ÔÀo„mLF÷9A…•∫R±Ø´¥&QöV¸t]U-Û	ﬂo≥Æ¨8Zëm’Y’øØïüj∞ºà˝dÌ/y%FË⁄o	çí´ÄÑ*Ç{–Œ!†:™—ôÈ∞‘ucÁyG†z-¿_…eí=˙4Ù§˛T8wπ»zSói«6ù&z≈ñÊÕ∆©6¡÷°ç÷h®Q©Æ/ì˘ÁCX—5„›å=≈—Œè„å¥"	êØE>ƒèm’ﬁLW”,ñ€÷AaH+s∑⁄ﬂ(Œ$©k*[)_¨Ö4áÜrZ®é5g5*ÎπC∞˛O”:»FlÏ‰ç9Ò & œŒ˘‘Ç‰àÁç4*‹QùD^ÈMç.Gª§∞Ò .˛
-5kô»◊!÷†‡#Vq>∏N„µNkº=G1Ì1ä'˛Ì£Øw ~ˇÊr¥Z7ÑuÛ¢ˇÜø˝éAã⁄CŸÄ◊ìg∞.MgΩ≥ßï›+˛ñ:Ω˚Œ¿z\éëΩ,≤æ;ò¨Cﬁ˚{Ú¸s@≤ˆøª˜≤rÛÉoÌôCﬁ⁄{rîd‡QnﬁΩ,≤|ÁŒ‰Œ]å^ ó¬UR„ﬂ◊‰?y![`ñÀlïüÃ‚6 ÈÁÕì√˜Y%aoù&ˆ⁄^SA∞ià}WıÜ-∞ÍÇë¿°ÿ1)∫Ö∞],π±€AôﬂEôŸMŸŒ¿*©S|üπ†ı¨AÓ6©ßÓë~è¨%àé¨√@¸BÇ+¿?pp˛¡‚´µ◊ÛèåØñ1`|USnê¯™ÿsH|5ü]⁄˙¨ˆjÄÔ∑î∂>¡Ô ÏO5m=Ú™VŸ›÷˚<@=©∞n÷Õ¡¬∫y`X∑ûc⁄¸º"ªı≠•Õœ+∏[ßú63ÒΩœ?åúT|∑ÜåÔ÷`Ò›jéÔqª™?˛øxìΩÁ”¸“S^T}yâ—¯Ω>˘Í%ÅêÜ8õGR“÷%u∑T⁄Ú:T·!Ç°>ïwê
-oıÅpœ◊˝≤¶ú|ç¶âR+YúæU©,ø	’“iôƒ∞\∂˙B†2&´WÊ‰ÔNÌ{å‰·7ñqscÕn÷≥k~ìÍwáp†ïÑGØ•ÿõV$5bŸÈZôQ{¯∑Ï
-Î≠D;+ìJ$£DÆºxÉâ∑íMæ”≥ ≥◊ÿõ∞ÓçÖ9€ã§ºV;÷â†a="ü¡öÉØ7Îæ¶˜“≠åjè¿0Ó[dˇ!S§–—ÚÁØÆk€πWëGCà¡∑æ&X9>gu™≥:©ï2Gûº`LŒaFé8ıâ3z53‰Wß=UüäçGt‚œîäp∞õ«ï@–e\D@‹∑ò™`G|Œ…#LŒ9å˜rXA'–OŸàS≈òëq‰9
-=================== viajes_2026_11
-https://ckan-data.montevideo.gub.uy/dataset/1205fc5c-b1b5-4478-b43e-c7411949ff15/resource/d344f4fa-4cf7-4865-a29d-b1badf56dc86/download/viajes_noviembre_de_2026.zip
-bytes: 324330923
-/tmp/tmp.qGZmOiDsrU/viajes_2026_11: Zip archive data, at least v2.0 to extract, compression method=deflate
-/tmp/tmp.qGZmOiDsrU/x_viajes_2026_11:
-total 3078988
-drwxr-xr-x 2 runner runner       4096 Dec 19 17:03 .
-drwx------ 7 runner runner       4096 Dec 19 17:03 ..
--rw-r--r-- 1 runner runner 3152868015 Dec  8 18:49 Viajes_Noviembre_de_2026.csv
---- /tmp/tmp.qGZmOiDsrU/x_viajes_2026_11/Viajes_Noviembre_de_2026.csv (25075184 l√≠neas)
-id_viaje,con_tarjeta,fecha_evento,tipo_viaje,descripcion_tipo_viaje,grupo_usuario,descripcion_grupo_usuario,grupo_usuario_especifico,descripcion_grupo_usuario_espe,ordinal_de_tramo,cantidad_pasajeros,codigo_parada_origen,cod_empresa,descrip_empresa,linea_codigo,dsc_linea,sevar_codigo
-8315015,1,"2026-11-13 12:12:09",11,"JUB. B",3,"JUBILADO",32,"JUBILADO B",2,1,3895,50,"C.U.T.C.S.A.",94,"195",1438
-11810172,1,"2026-11-19 08:45:31",11,"JUB. B",3,"JUBILADO",32,"JUBILADO B",2,1,1568,10,"C.O.E.T.C.  ",7,"427",8519
-13338549,1,"2026-11-21 09:57:53",11,"JUB. B",3,"JUBILADO",32,"JUBILADO B",2,1,1566,50,"C.U.T.C.S.A.",45,"127",4659
-5750628,1,"2026-11-10 17:13:00",10,"JUB. A",3,"JUBILADO",31,"JUBILADO A",2,1,2337,50,"C.U.T.C.S.A.",95,"199",1453
-8687826,1,"2026-11-14 21:07:25",10,"JUB. A",3,"JUBILADO",31,"JUBILADO A",2,1,3091,50,"C.U.T.C.S.A.",443,"145",8404
-4363547,1,"2026-11-08 21:05:12",5,"1 HORA",2,"ESTUDIANTE",22,"ESTUDIANTE B",2,1,3833,50,"C.U.T.C.S.A.",46,"128",4260
-8042960,1,"2026-11-13 13:28:05",5,"1 HORA",2,"ESTUDIANTE",22,"ESTUDIANTE B",2,1,3833,50,"C.U.T.C.S.A.",46,"128",4260
 listo
