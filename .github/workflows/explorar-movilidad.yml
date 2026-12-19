@@ -1,0 +1,29 @@
+name: Explorar datos de movilidad
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["movilidad/explorar.sh", ".github/workflows/explorar-movilidad.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  explorar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar GDAL
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin >/dev/null
+      - name: Explorar
+        run: bash movilidad/explorar.sh
+      - name: Subir muestras
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          find movilidad/_explorar -size +40M -delete
+          git add movilidad/_explorar
+          git commit -m "Muestras de datos de movilidad" || exit 0
+          git pull --rebase && git push
