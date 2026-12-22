@@ -1,17 +1,17 @@
 {
-  "actualizado": "2026-12-21 17:06",
+  "actualizado": "2026-12-21 23:30",
   "zona_horaria": "America/Montevideo",
   "capas": {
     "lluvia": {
       "ok": true,
       "n": 16,
-      "fecha_datos": "2026-12-21 17:05:00",
+      "fecha_datos": "2026-12-21 23:25:54",
       "nota": "Lluvia acumulada desde las 00:00 de hoy (mm)"
     },
     "limnigrafos": {
       "ok": true,
       "n": 2,
-      "fecha_datos": "2026-12-21 16:50:12",
+      "fecha_datos": "2026-12-21 22:51:08",
       "nota": "Último nivel medido (m)"
     },
     "contenedores": {
