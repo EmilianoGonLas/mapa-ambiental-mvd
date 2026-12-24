@@ -1,29 +1,29 @@
 {
-  "actualizado": "2026-12-23 13:49",
+  "actualizado": "2026-12-24 13:47",
   "zona_horaria": "America/Montevideo",
   "capas": {
     "buses_1": {
       "ok": true,
-      "n": 17071,
+      "n": 14133,
       "fecha_datos": null,
       "nota": "Viajes de un día hábil"
     },
     "buses_2": {
       "ok": true,
-      "n": 12100,
+      "n": 9268,
       "fecha_datos": null,
       "nota": "Viajes de un sábado"
     },
     "buses_3": {
       "ok": true,
-      "n": 8859,
+      "n": 8605,
       "fecha_datos": null,
       "nota": "Viajes de un domingo"
     },
     "buses": {
       "ok": true,
       "nota": "Horarios teóricos por parada (se publican a diario)",
-      "fecha_datos": "2026-12-23"
+      "fecha_datos": "2026-12-24"
     },
     "viajes": {
       "ok": true,
@@ -73,39 +73,13 @@
       "nota": "Recorridos de las líneas con salidas y boletos por día hábil"
     },
     "transito": {
-      "ok": false,
-      "n": 482,
-      "fecha_datos": "2026-12-21",
+      "ok": true,
+      "n": 475,
+      "fecha_datos": "2026-12-23",
       "nota": "Promedio de días hábiles por hora: velocidad (km/h) y vehículos por hora",
       "fuente": "https://ckan-data.montevideo.gub.uy/dataset/d1f03efc-cf65-40cb-9426-9f5f63798648/resource/72a4d01f-b7d4-4902-91a1-03c60c78e175/download/velocidad_promedio_diciembre_2026.zip https://ckan-data.montevideo.gub.uy/dataset/a2b2243b-358f-4f03-b7bc-0a32c25ed10c/resource/93fe2df5-ee45-451b-b52a-cd070f76d21d/download/conteo_diciembre_2026.zip",
       "mes": "diciembre 2026",
-      "vel_red": [
-        38.1,
-        41.1,
-        42.5,
-        42.5,
-        41.6,
-        34.8,
-        31.3,
-        27.3,
-        23.9,
-        23.3,
-        23.1,
-        23.2,
-        22.9,
-        23.2,
-        22.8,
-        22.9,
-        21.9,
-        21,
-        22.3,
-        25,
-        30.2,
-        32.5,
-        34.3,
-        35.4
-      ],
-      "error": "no function to return from, jumping to top level"
+      "vel_red": [37.9, 41.1, 42.4, 42.5, 41.6, 34.9, 31.3, 27.4, 23.9, 23.3, 23.1, 23.1, 22.8, 23.2, 22.8, 22.8, 21.8, 21, 22.1, 24.8, 30, 32.3, 34.2, 35.3]
     },
     "bicicircuitos": {
       "ok": true,
@@ -122,7 +96,7 @@
     "bici": {
       "ok": true,
       "n": null,
-      "fecha_datos": "2026-12-22",
+      "fecha_datos": "2026-12-23",
       "nota": "Conteo de bicicletas en la ciclovía (hacia Ciudad Vieja y hacia Tres Cruces)"
     },
     "siniestros": {
