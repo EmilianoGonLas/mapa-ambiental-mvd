@@ -2,7 +2,7 @@
 "type": "FeatureCollection",
 "name": "limnigrafos",
 "features": [
-{ "type": "Feature", "properties": { "nombre": "Amezaga", "nivel": 9.11, "fecha": "2026-12-24 13:52:07", "nivel_min_24h": 8.545, "nivel_max_24h": 9.22 }, "geometry": { "type": "Point", "coordinates": [ -56.182535, -34.88665 ] } },
-{ "type": "Feature", "properties": { "nombre": "Ejido y La Paz", "nivel": 2.47, "fecha": "2026-12-24 13:49:15", "nivel_min_24h": 2.47, "nivel_max_24h": 2.47 }, "geometry": { "type": "Point", "coordinates": [ -56.187584, -34.899071 ] } }
+{ "type": "Feature", "properties": { "nombre": "Amezaga", "nivel": 8.91, "fecha": "2026-12-24 21:50:09", "nivel_min_24h": 8.545, "nivel_max_24h": 9.22 }, "geometry": { "type": "Point", "coordinates": [ -56.182535, -34.88665 ] } },
+{ "type": "Feature", "properties": { "nombre": "Ejido y La Paz", "nivel": 2.47, "fecha": "2026-12-24 21:49:37", "nivel_min_24h": 2.47, "nivel_max_24h": 2.47 }, "geometry": { "type": "Point", "coordinates": [ -56.187584, -34.899071 ] } }
 ]
 }
