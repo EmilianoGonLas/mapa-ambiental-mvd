@@ -133,11 +133,15 @@ lluvia_dia <- function(v) {
 
 # ---- aire: PM2.5 y ozono (datos minutales) ----------------------------------
 aire <- function(nombre, columna) capa(nombre, {
+  # si la IM dio de baja un archivo de la lista, se sigue con los demás
+  leer_si_esta <- function(u) tryCatch(leer(u), error = function(e) { message("  se omite: ", conditionMessage(e)); NULL })
   d <- rbindlist(lapply(urls(nombre), function(u) {
-    x <- leer(u)
+    x <- leer_si_esta(u)
+    if (is.null(x)) return(NULL)
     x[, .(t = as.POSIXct(substr(fecha, 1, 19), tz = "America/Montevideo"),
           v = as.numeric(get(columna)), estacion, lon = as.numeric(longitud), lat = as.numeric(latitud))]
   }))
+  if (!nrow(d)) stop("no se pudo descargar ningún archivo")
   d <- d[!is.na(v) & !is.na(t)]
   d[, dia := as.Date(t, tz = "America/Montevideo")]
   d <- d[dia >= DESDE & dia <= HOY]
