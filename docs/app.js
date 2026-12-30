@@ -43,12 +43,18 @@ const fechaCorta = s => {
   if (!s) return '';
   const [f, h = ''] = String(s).split(' ');
   const [a, m, d] = f.split('-');
-  return `${d}/${m}${h ? ' ' + h.slice(0, 5) : ''}`;
+  const anio = a === String(new Date().getFullYear()) ? '' : '/' + a;   // el año solo si no es el actual
+  return `${d}/${m}${anio}${h ? ' ' + h.slice(0, 5) : ''}`;
 };
 const fechaLarga = s => { if (!s) return ''; const [a, m, d] = String(s).slice(0, 10).split('-'); return `${d}/${m}/${a}`; };
 const isoDia = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const sumarDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoDia(d); };
 const cargar = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+// Aire: una estación cuya última medición tiene más de 7 días no se muestra como dato actual
+const DIAS_VIGENCIA_AIRE = 7;
+const vencida = s => !s || Date.now() - new Date(String(s).slice(0, 16).replace(' ', 'T') + '-03:00') > DIAS_VIGENCIA_AIRE * 864e5;
+const marcarVencidas = gj => ({ ...gj, features: gj.features.map(f => (vencida(f.properties.fecha)
+  ? { ...f, properties: { ...f.properties, vencida: true, promedio_24h: null, maximo_24h: null, ultimo: null } } : f)) });
 const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ICONOS = {
   playas: ico('<path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="3"/>'),
@@ -292,16 +298,21 @@ function capaPlayas(gj) {
 function marcadoresAire(capa, gj, estFn, nombreCont) {
   (marcadores[capa] || []).forEach(m => m.remove());
   marcadores[capa] = gj.features.map(f => {
-    const p = f.properties, [col, txt] = estFn(p.promedio_24h);
+    const p = f.properties, [col, txt] = p.vencida ? [EST.nd, 'Sin datos recientes'] : estFn(p.promedio_24h);
     const vel = { [EST.bueno]: '3s', [EST.alerta]: '2.2s', [EST.serio]: '1.5s', [EST.critico]: '1s' }[col] || '3s';
     const el = document.createElement('div');
-    el.className = 'estacion';
+    el.className = 'estacion' + (p.vencida ? ' vencida' : '');
     el.style.setProperty('--c', col); el.style.setProperty('--vel', vel);
     el.innerHTML = `<span class="pulso"></span><span class="pulso p2"></span><span class="nucleo"></span>
-      <span class="rotulo"><em>${capa === 'ozono' ? 'O₃' : 'PM2.5'}</em>${num(p.promedio_24h)}<small>µg/m³</small></span>`;
+      <span class="rotulo"><em>${capa === 'ozono' ? 'O₃' : 'PM2.5'}</em>${p.vencida ? '<small>sin datos recientes</small>' : `${num(p.promedio_24h)}<small>µg/m³</small>`}</span>`;
     el.setAttribute('role', 'button'); el.setAttribute('aria-label', `${nombreCont} en ${p.estacion}: ${txt}`);
     el.addEventListener('click', ev => {
       ev.stopPropagation();
+      if (p.vencida) {
+        abrirPopup(f.geometry.coordinates, popupHTML({ titulo: p.estacion, sub: nombreCont,
+          estado: [col, txt], filas: [['Última medición', fechaCorta(p.fecha) || '—']] }));
+        return;
+      }
       const filas = p.historico
         ? [['Máximo del día', num(p.maximo_24h, 0) + ' µg/m³'], ['Día', fechaLarga(p.fecha)]]
         : [['Último valor', num(p.ultimo, 0) + ' µg/m³'], ['Máximo 24 h', num(p.maximo_24h, 0) + ' µg/m³'], ['Datos al', fechaCorta(p.fecha)]];
@@ -392,7 +403,9 @@ function armarPanel(meta, fallidas) {
         <p class="capa-desc">${c.desc}</p>
         ${fallidas.has(c.id) || info.ok === false ? '<p class="capa-error">No se pudo actualizar en la última corrida.</p>' : ''}
         <p class="capa-sindato" hidden>No hay datos de esta capa para el día elegido.</p>
-        ${info.fecha_datos ? `<p class="capa-fecha">Datos al ${fechaCorta(info.fecha_datos)}</p>` : ''}
+        ${(c.id === 'pm25' || c.id === 'ozono') && info.fecha_datos && vencida(info.fecha_datos)
+          ? `<p class="capa-error">Sin datos recientes. Última medición publicada: ${fechaCorta(info.fecha_datos)}</p>`
+          : info.fecha_datos ? `<p class="capa-fecha">Datos al ${fechaCorta(info.fecha_datos)}</p>` : ''}
         ${ley}
       </div></div>`;
     div.querySelector('.capa-cab').addEventListener('click', ev => {
@@ -421,8 +434,9 @@ function valoresKPI(datos, extra = {}) {
     if (con.length) kp('kpi-playas', con.filter(x => x.properties.mg_enterococos <= 200).length); else sinDato('kpi-playas');
     $('#kpi-playas-de').textContent = con.length ? `de ${con.length}` : 'sin muestreos';
   } else { sinDato('kpi-playas'); $('#kpi-playas-de').textContent = ''; }
-  if (datos.pm25 && datos.pm25.features.length) {
-    const m = datos.pm25.features.reduce((a, b) => (b.properties.promedio_24h > a.properties.promedio_24h ? b : a));
+  const pmVigentes = datos.pm25 ? datos.pm25.features.filter(x => !x.properties.vencida) : [];
+  if (pmVigentes.length) {
+    const m = pmVigentes.reduce((a, b) => (b.properties.promedio_24h > a.properties.promedio_24h ? b : a));
     kp('kpi-pm25', m.properties.promedio_24h, 1);
     $('#kpi-pm25-pie').textContent = `${extra.pasado ? 'promedio del día' : 'promedio 24 h'} · ${m.properties.estacion}`;
     chip('#kpi-pm25-pie', estPM25(m.properties.promedio_24h));
@@ -648,6 +662,7 @@ async function iniciar() {
   const res = await promDatos, meta = await promMeta;
   const datos = {}, fallidas = new Set();
   res.forEach((r, i) => { if (r.status === 'fulfilled') datos[nombres[i]] = r.value; else fallidas.add(nombres[i]); });
+  ['pm25', 'ozono'].forEach(n => { if (datos[n]) datos[n] = marcarVencidas(datos[n]); });
 
   const intentar = (n, fn) => { if (datos[n]) { try { fn(datos[n]); } catch (e) { console.error(n, e); fallidas.add(n); } } };
   intentar('municipios', capaMunicipios);

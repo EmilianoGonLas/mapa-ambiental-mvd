@@ -123,6 +123,7 @@ body.listo #camara { opacity: 1; }
 .estacion .nucleo { position: absolute; inset: 4px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c), 0 0 0 2px rgba(11,18,32,.9); }
 .estacion .pulso { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--c); opacity: 0;
   animation: pulso var(--vel, 2.4s) ease-out infinite; }
+.estacion.vencida .pulso { display: none; }
 .estacion .pulso.p2 { animation-delay: calc(var(--vel, 2.4s) / 2); }
 @keyframes pulso { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
 .estacion .rotulo { position: absolute; left: 50%; bottom: 120%; transform: translateX(-50%); white-space: nowrap;
