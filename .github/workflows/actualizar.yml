@@ -43,5 +43,11 @@ jobs:
             echo "Sin cambios en los datos."
           else
             git commit -m "Datos actualizados $(TZ=America/Montevideo date '+%Y-%m-%d %H:%M')"
-            git push
+            # Otro workflow (p. ej. movilidad) puede haber subido datos mientras corría este
+            for i in 1 2 3; do
+              git pull --rebase && git push && exit 0
+              sleep $((i * 5))
+            done
+            echo "No se pudieron subir los datos después de 3 intentos."
+            exit 1
           fi
